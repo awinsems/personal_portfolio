@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://personalportfolio-five-olive.vercel.app/sitemap.xml
