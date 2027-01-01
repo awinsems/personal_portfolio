@@ -166,19 +166,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 8. Contact Form Submission Feedback
+  // 8. Contact Form: compose in the visitor's email app (no backend)
   const contactForm = document.getElementById('contact-form');
   const formStatus = document.getElementById('form-status');
 
-  if (contactForm && formStatus) {
+  if (contactForm && formStatus && emailTextEl) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      const data = new FormData(contactForm);
+      const to = emailTextEl.textContent.trim();
+      const subject = String(data.get('subject') || '').trim() || 'Project inquiry';
+      const body = `${data.get('message')}\n\nFrom: ${data.get('name')} (${data.get('email')})`;
+      window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       formStatus.classList.add('is-visible');
-      contactForm.reset();
-
-      setTimeout(() => {
-        formStatus.classList.remove('is-visible');
-      }, 6000);
     });
   }
 });
