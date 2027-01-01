@@ -1,7 +1,184 @@
-// const toggleBtn = document.getElementById("theme-toggle");
+/**
+ * Erwin Semorio — Portfolio Interactions
+ * Pure vanilla JS: sticky navbar, mobile drawer, IntersectionObserver reveals,
+ * active section tracking, card spotlight glow, and one-click email copy.
+ */
 
-//   toggleBtn.addEventListener("click", function() {
-//     document.body.classList.toggle("dark-mode");
-//   });
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Dynamic Year
+  const yearEl = document.getElementById('year');
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
 
-console.log('javasript is rad!');
+  // 2. Sticky Navbar Scroll State
+  const navbar = document.getElementById('navbar');
+  const updateNavbarState = () => {
+    if (!navbar) return;
+    navbar.classList.toggle('is-scrolled', window.scrollY > 24);
+  };
+  updateNavbarState();
+  window.addEventListener('scroll', updateNavbarState, { passive: true });
+
+  // 3. Mobile Hamburger Menu
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileLinks = document.querySelectorAll('.mobile-menu__link, .mobile-menu__cta');
+
+  const setMenuOpen = (isOpen) => {
+    if (!menuToggle || !mobileMenu) return;
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    mobileMenu.classList.toggle('is-open', isOpen);
+    mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+  };
+
+  if (menuToggle && mobileMenu) {
+    menuToggle.addEventListener('click', () => {
+      const currentlyOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      setMenuOpen(!currentlyOpen);
+    });
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      const target = e.target;
+      if (
+        menuToggle.getAttribute('aria-expanded') === 'true' &&
+        !mobileMenu.contains(target) &&
+        !menuToggle.contains(target)
+      ) {
+        setMenuOpen(false);
+      }
+    });
+  }
+
+  // 4. Scroll-Reveal Animations (IntersectionObserver)
+  const revealElements = document.querySelectorAll('.reveal');
+  if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealElements.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // 5. Active Nav Link Highlighting
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link[data-section]');
+
+  if (sections.length > 0 && navLinks.length > 0 && 'IntersectionObserver' in window) {
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const activeId = entry.target.getAttribute('id');
+            navLinks.forEach((link) => {
+              link.classList.toggle('active', link.getAttribute('data-section') === activeId);
+            });
+          }
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px' }
+    );
+
+    sections.forEach((section) => sectionObserver.observe(section));
+  }
+
+  // 6. Mouse-Tracking Spotlight Glow on Project Cards
+  const projectCards = document.querySelectorAll('.project-card');
+  projectCards.forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mouse-x', `${x}px`);
+      card.style.setProperty('--mouse-y', `${y}px`);
+    });
+  });
+
+  // 7. One-Click Copy Email
+  const copyEmailBtn = document.getElementById('copy-email-btn');
+  const emailTextEl = document.getElementById('contact-email-text');
+
+  if (copyEmailBtn && emailTextEl) {
+    const originalHTML = copyEmailBtn.innerHTML;
+    let resetTimer = null;
+
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = emailTextEl.textContent.trim();
+      let copied = false;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        } catch {
+          copied = false;
+        }
+      }
+
+      if (!copied) {
+        const helper = document.createElement('textarea');
+        helper.value = email;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        try {
+          copied = document.execCommand('copy');
+        } catch {
+          copied = false;
+        }
+        document.body.removeChild(helper);
+      }
+
+      if (copied) {
+        copyEmailBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
+        copyEmailBtn.style.borderColor = 'rgba(16, 185, 129, 0.5)';
+        copyEmailBtn.style.color = '#34d399';
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          copyEmailBtn.innerHTML = originalHTML;
+          copyEmailBtn.style.borderColor = '';
+          copyEmailBtn.style.color = '';
+        }, 2200);
+      }
+    });
+  }
+
+  // 8. Contact Form Submission Feedback
+  const contactForm = document.getElementById('contact-form');
+  const formStatus = document.getElementById('form-status');
+
+  if (contactForm && formStatus) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formStatus.classList.add('is-visible');
+      contactForm.reset();
+
+      setTimeout(() => {
+        formStatus.classList.remove('is-visible');
+      }, 6000);
+    });
+  }
+});
