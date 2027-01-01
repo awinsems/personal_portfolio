@@ -1,1106 +1,286 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="google4fe0ccf6ee5008e2" />
     <title>Erwin Semorio | Full Stack Developer</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Font: Poppins -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- FontAwesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="description" content="Erwin Semorio is a full-stack developer and BSIT student in Cebu City, Philippines, building fast serverless web apps with Next.js, TypeScript, Prisma and Neon PostgreSQL.">
+    <meta name="author" content="Erwin Semorio">
+    <meta name="theme-color" content="#050507">
+    <link rel="canonical" href="https://personalportfolio-five-olive.vercel.app/">
 
-    <script>
-            tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Poppins', 'sans-serif'],
-                    },
-                    colors: {
-                        darkBg: '#0b0f19',
-                        cardBg: '#131b2e',
-                        cardHover: '#1c2842',
-                        brandBlue: 'rgb(0, 157, 255)',
-                        brandPurple: 'rgb(255, 0, 255)',
-                    },
-                    backgroundImage: {
-                        'gradient-brand': 'linear-gradient(to right, rgb(0, 157, 255), rgb(255, 0, 255))',
-                        'gradient-brand-hover': 'linear-gradient(to right, rgb(255, 0, 255), rgb(0, 157, 255))',
-                    },
-                    animation: {
-                        'float': 'float 6s ease-in-out infinite',
-                        'float-delay': 'float 6s ease-in-out 2s infinite',
-                        'float-slow': 'float 8s ease-in-out 1s infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-15px)' },
-                        }
-                    }
-                }
-            }
-        }
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Erwin Semorio | Full Stack Developer">
+    <meta property="og:description" content="Fast, scalable serverless web apps. Available for freelance and full-stack projects.">
+    <meta property="og:url" content="https://personalportfolio-five-olive.vercel.app/">
+    <meta property="og:image" content="https://personalportfolio-five-olive.vercel.app/assets/1.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Erwin Semorio",
+        "url": "https://personalportfolio-five-olive.vercel.app/",
+        "image": "https://personalportfolio-five-olive.vercel.app/assets/1.jpg",
+        "jobTitle": "Full Stack Developer",
+        "address": { "@type": "PostalAddress", "addressLocality": "Cebu City", "addressCountry": "PH" },
+        "sameAs": ["https://github.com/awinsems"],
+        "knowsAbout": ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "Node.js", "Vercel"]
+    }
     </script>
 
-    <style>
-        /* ── Gradient Text & Border ── */
-        .gradient-text {
-            background: linear-gradient(to right, rgb(0, 157, 255), rgb(255, 0, 255));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .gradient-border {
-            position: relative;
-            background: #131b2e;
-            border-radius: 1rem;
-        }
-        .gradient-border::before {
-            content: '';
-            position: absolute;
-            inset: -2px;
-            border-radius: 1.1rem;
-            background: linear-gradient(to right, rgb(0, 157, 255), rgb(255, 0, 255));
-            z-index: -1;
-            opacity: 0.3;
-            transition: opacity 0.3s ease;
-        }
-        .gradient-border:hover::before { opacity: 1; }
-
-        /* ── Nav underline ── */
-        .nav-link::before {
-            content: '';
-            position: absolute;
-            width: 0;
-            left: 0;
-            height: 3px;
-            bottom: -6px;
-            border-radius: 1rem;
-            transition: width 0.3s ease-in-out;
-            background: linear-gradient(to right, rgb(0, 157, 255), rgb(255, 0, 255));
-        }
-        .nav-link:hover::before,
-        .nav-link.active::before { width: 100%; }
-        .nav-link.active { color: white; }
-
-        /* ── Avatar glow ── */
-        .avatar-glow {
-            box-shadow: 0 0 35px rgba(0, 157, 255, 0.4), 0 0 50px rgba(255, 0, 255, 0.3);
-        }
-
-        /* ── Scroll-reveal ── */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .reveal-left {
-            opacity: 0;
-            transform: translateX(-40px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-        .reveal-left.visible {
-            opacity: 1;
-            transform: translateX(0);
-        }
-        .reveal-right {
-            opacity: 0;
-            transform: translateX(40px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-        .reveal-right.visible {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        /* ── Skill bar ── */
-        .skill-bar-fill {
-            width: 0%;
-            transition: width 1.2s ease-in-out;
-        }
-
-        /* ── Typing cursor ── */
-        .typing-cursor {
-            display: inline-block;
-            width: 3px;
-            height: 1em;
-            background: rgb(0, 157, 255);
-            margin-left: 2px;
-            vertical-align: middle;
-            animation: blink 0.8s step-end infinite;
-        }
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        /* ── Particles canvas ── */
-        #particles-canvas {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        /* ── Hero content above canvas ── */
-        #about > div { position: relative; z-index: 1; }
-
-        /* ── Back to top ── */
-        #back-to-top {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            z-index: 100;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease, transform 0.3s ease;
-            transform: translateY(10px);
-        }
-        #back-to-top.visible {
-            opacity: 1;
-            pointer-events: auto;
-            transform: translateY(0);
-        }
-
-        /* ── Tech badge hover ── */
-        .tech-badge {
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-        .tech-badge:hover {
-            transform: translateY(-4px) scale(1.08);
-            box-shadow: 0 8px 24px rgba(0, 157, 255, 0.25);
-        }
-
-        /* ── Project card tilt on hover ── */
-        .project-card {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .project-card:hover {
-            transform: translateY(-6px) scale(1.01);
-        }
-
-        /* ── Gradient animated background for hero badge ── */
-        @keyframes shimmer {
-            0% { background-position: -200% center; }
-            100% { background-position: 200% center; }
-        }
-        .shimmer-text {
-            background: linear-gradient(90deg, rgb(0,157,255) 0%, rgb(255,0,255) 50%, rgb(0,157,255) 100%);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: shimmer 3s linear infinite;
-        }
-
-        /* ── Stagger delay helpers ── */
-        .delay-100 { transition-delay: 0.1s; }
-        .delay-200 { transition-delay: 0.2s; }
-        .delay-300 { transition-delay: 0.3s; }
-        .delay-400 { transition-delay: 0.4s; }
-
-        /* ── Avatar split hover effect ── */
-        /* Normal photo: full circle at rest, slides to left half on hover */
-        .avatar-normal {
-            clip-path: circle(50% at 50% 50%);
-            transition: clip-path 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .group:hover .avatar-normal {
-            clip-path: polygon(0% 0%, 50% 0%, 50% 100%, 0% 100%);
-        }
-
-        /* Spider-Man photo: hidden (clipped to 0 width) at rest, slides to right half on hover */
-        .avatar-spiderman {
-            clip-path: polygon(50% 0%, 50% 0%, 50% 100%, 50% 100%);
-            transition: clip-path 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .group:hover .avatar-spiderman {
-            clip-path: polygon(50% 0%, 100% 0%, 100% 100%, 50% 100%);
-        }
-
-        /* Glowing seam line in the middle on hover */
-        .avatar-seam::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%) scaleY(0);
-            width: 3px;
-            height: 100%;
-            background: linear-gradient(to bottom, rgb(0, 157, 255), rgb(255, 0, 255));
-            border-radius: 2px;
-            box-shadow: 0 0 10px rgba(0, 157, 255, 0.8), 0 0 20px rgba(255, 0, 255, 0.6);
-            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
-            transform-origin: center center;
-        }
-        .group:hover .avatar-seam::after {
-            transform: translateX(-50%) scaleY(1);
-        }
-    </style>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0f'/%3E%3Cpath d='M8 10l6 6-6 6M17 23h8' fill='none' stroke='%2300f0ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <script src="script.js" defer></script>
 </head>
-<body class="bg-darkBg text-slate-100 font-sans antialiased selection:bg-brandPurple selection:text-white min-h-screen">
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="backdrop" aria-hidden="true"></div>
 
-    <!-- ══════════════════════════════════════
-         FLOATING NAVBAR
-    ══════════════════════════════════════ -->
-    <header id="main-header" class="fixed top-4 left-1/2 -translate-x-1/2 w-[90%] max-w-6xl z-50 flex items-center justify-between px-6 py-3 rounded-full bg-slate-950/80 backdrop-blur-md border border-slate-800/80 shadow-2xl transition-all duration-300">
-        <!-- Logo -->
-        <a href="#about" class="text-xl font-bold tracking-tight text-white transition-transform hover:scale-105">
-            Wenex<span class="gradient-text">.dev</span>
-        </a>
-
-        <!-- Desktop Navigation -->
-        <nav class="hidden md:flex items-center gap-8">
-            <ul class="flex items-center gap-8 font-medium text-sm text-slate-300">
-                <li><a href="#about"      class="nav-link relative transition hover:text-white" data-section="about">About</a></li>
-                <li><a href="#skills"     class="nav-link relative transition hover:text-white" data-section="skills">Skills</a></li>
-                <li><a href="#experience" class="nav-link relative transition hover:text-white" data-section="experience">Experience</a></li>
-                <li><a href="#projects"   class="nav-link relative transition hover:text-white" data-section="projects">Projects</a></li>
-                <li><a href="#contact"    class="nav-link relative transition hover:text-white" data-section="contact">Contact</a></li>
-            </ul>
-        </nav>
-
-        <!-- Right Side -->
-        <div class="flex items-center gap-4">
-            <a href="https://github.com/erwin-semorio" target="_blank" rel="noopener noreferrer"
-               class="hidden sm:inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold text-white rounded-full bg-gradient-brand hover:bg-gradient-brand-hover shadow-lg shadow-cyan-500/20 transition-all transform hover:scale-105">
-                <i class="fa-brands fa-github text-lg"></i>
-                <span>GitHub</span>
-            </a>
-            <!-- Mobile Hamburger -->
-            <button id="menu-toggle" aria-label="Toggle navigation menu" class="md:hidden text-2xl text-slate-300 hover:text-white focus:outline-none">
-                <i class="fa-solid fa-bars" id="menu-icon"></i>
+    <header class="nav" id="nav">
+        <div class="container nav-inner">
+            <a href="#home" class="logo"><span class="accent">&gt;_</span> Wenex<span class="accent">.dev</span></a>
+            <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+                <span></span><span></span><span></span>
             </button>
+            <nav id="menu" class="menu" aria-label="Main">
+                <a href="#stack">Stack</a>
+                <a href="#projects">Projects</a>
+                <a href="#about">About</a>
+                <a href="#process">Process</a>
+                <a href="#contact" class="btn btn-primary btn-sm">Hire Me</a>
+            </nav>
         </div>
     </header>
 
-    <!-- MOBILE MENU -->
-    <div id="mobile-menu" class="hidden fixed top-20 left-1/2 -translate-x-1/2 w-[90%] max-w-sm z-40 flex-col gap-4 p-6 rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-slate-800 shadow-2xl md:hidden">
-        <a href="#about"      class="mobile-nav-link text-slate-200 font-medium py-2 px-4 rounded-lg hover:bg-slate-800 hover:text-cyan-400 transition">About</a>
-        <a href="#skills"     class="mobile-nav-link text-slate-200 font-medium py-2 px-4 rounded-lg hover:bg-slate-800 hover:text-cyan-400 transition">Skills</a>
-        <a href="#experience" class="mobile-nav-link text-slate-200 font-medium py-2 px-4 rounded-lg hover:bg-slate-800 hover:text-cyan-400 transition">Experience</a>
-        <a href="#projects"   class="mobile-nav-link text-slate-200 font-medium py-2 px-4 rounded-lg hover:bg-slate-800 hover:text-cyan-400 transition">Projects</a>
-        <a href="#contact"    class="mobile-nav-link text-slate-200 font-medium py-2 px-4 rounded-lg hover:bg-slate-800 hover:text-cyan-400 transition">Contact</a>
-        <a href="https://github.com/erwin-semorio" target="_blank" rel="noopener noreferrer"
-           class="flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white rounded-full bg-gradient-brand hover:bg-gradient-brand-hover transition mt-2">
-            <i class="fa-brands fa-github text-lg"></i>
-            <span>GitHub</span>
-        </a>
-    </div>
-
-    <!-- ══════════════════════════════════════
-         MAIN CONTENT
-    ══════════════════════════════════════ -->
-    <main class="container mx-auto px-6 md:px-12 lg:px-20 pt-28">
-
-        <!-- ═══ HERO / ABOUT SECTION ═══ -->
-        <section id="about" class="relative min-h-[90vh] flex items-center justify-center py-12 overflow-hidden">
-            <canvas id="particles-canvas"></canvas>
-
-            <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-16 w-full max-w-6xl">
-
-                <!-- Left Details -->
-                <div class="flex-1 flex flex-col items-center lg:items-start text-center lg:text-left space-y-6 reveal-left">
-
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800/80 border border-slate-700 text-xs font-medium">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span class="shimmer-text">Available for Projects &amp; Internships</span>
-                    </div>
-
-                    <div>
-                        <h3 class="text-xl md:text-2xl font-medium text-slate-400">Hi, I'm</h3>
-                        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight my-1">
-                            Erwin Semorio
-                        </h1>
-                        <p class="text-2xl sm:text-3xl font-bold gradient-text mt-2 min-h-[2.5rem]">
-                            <span id="typing-text"></span><span class="typing-cursor"></span>
-                        </p>
-                    </div>
-
-                    <p class="text-slate-400 max-w-xl text-base sm:text-lg leading-relaxed">
-                        A passionate <strong class="text-slate-200">BS Information Technology</strong> student dedicated to crafting clean, functional, and modern web &amp; system software solutions.
-                    </p>
-
-                    <!-- CTA Buttons -->
-                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="#contact"
-                           class="px-7 py-3.5 rounded-full bg-white text-slate-900 font-semibold hover:bg-slate-200 transition-all duration-300 transform hover:-translate-y-1 shadow-lg">
-                            Contact Me
-                        </a>
-                        <a href="#projects"
-                           class="px-7 py-3.5 rounded-full border-2 border-slate-700 hover:border-slate-500 text-slate-200 font-semibold hover:bg-slate-800/50 transition-all duration-300 transform hover:-translate-y-1">
-                            View Projects
-                        </a>
-                        <a href="#" download
-                           class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border-2 border-cyan-500/50 text-cyan-400 font-semibold hover:bg-cyan-500/10 transition-all duration-300 transform hover:-translate-y-1">
-                            <i class="fa-solid fa-download text-sm"></i> Resume
-                        </a>
-                    </div>
-
-                    <!-- Social Icons -->
-                    <div class="flex items-center gap-6 pt-4 text-slate-400">
-                        <a href="https://github.com/erwin-semorio" target="_blank" aria-label="GitHub"
-                           class="text-2xl hover:text-cyan-400 hover:scale-125 transition-all duration-300">
-                            <i class="fa-brands fa-github"></i>
-                        </a>
-                        <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"
-                           class="text-2xl hover:text-cyan-400 hover:scale-125 transition-all duration-300">
-                            <i class="fa-brands fa-linkedin"></i>
-                        </a>
-                        <a href="https://facebook.com" target="_blank" aria-label="Facebook"
-                           class="text-2xl hover:text-cyan-400 hover:scale-125 transition-all duration-300">
-                            <i class="fa-brands fa-facebook"></i>
-                        </a>
-                        <a href="mailto:erwin.semorio@example.com" aria-label="Email"
-                           class="text-2xl hover:text-cyan-400 hover:scale-125 transition-all duration-300">
-                            <i class="fa-solid fa-envelope"></i>
-                        </a>
-                    </div>
+    <main id="main">
+        <!-- ═══ HERO ═══ -->
+        <section class="hero container" id="home">
+            <div class="hero-copy reveal">
+                <p class="status"><span class="dot" aria-hidden="true"></span> Available for Freelance &amp; Full-Stack Projects</p>
+                <h1>
+                    <span class="hero-name">Erwin Semorio</span>
+                    I build <span class="gradient-text">fast, serverless web apps</span> that are ready for real users.
+                </h1>
+                <p class="lead">Full-stack developer in Cebu City. I turn your idea or manual process into a scalable web app with a clean interface, a solid database and a live deployment.</p>
+                <div class="actions">
+                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <a href="#contact" class="btn btn-ghost">Hire Me / Contact</a>
                 </div>
+                <p class="mono muted hero-stack">next.js · typescript · prisma · neon · vercel</p>
+            </div>
 
-                <!-- Right Profile Avatar -->
-                <div class="relative flex-1 flex justify-center items-center reveal-right">
-                    <!-- Floating decoration orbs -->
-                    <div class="absolute -top-8 -right-8 w-24 h-24 rounded-full bg-cyan-500/10 blur-2xl animate-float"></div>
-                    <div class="absolute -bottom-8 -left-8 w-32 h-32 rounded-full bg-purple-500/10 blur-2xl animate-float-delay"></div>
-
-                    <div class="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96">
-                        <!-- Glow ring -->
-                        <div class="absolute inset-0 rounded-full bg-gradient-brand opacity-30 blur-2xl animate-pulse"></div>
-
-                        <!-- Avatar with Spider-Man hover split -->
-                        <div class="relative w-full h-full rounded-full p-2 bg-gradient-brand avatar-glow group">
-                            <!-- Normal Image (full at rest, left half on hover) -->
-                            <img src="assets/1.jpg"
-                                 alt="Erwin Semorio"
-                                 class="absolute inset-2 w-[calc(100%-1rem)] h-[calc(100%-1rem)] object-cover rounded-full border-4 border-darkBg avatar-normal"
-                                 onerror="this.src='https://placehold.co/400x400/131b2e/ffffff?text=Erwin+Semorio'">
-                            <!-- Spider-Man Image (slides in as right half on hover) -->
-                            <img src="assets/spiderwin.jpg"
-                                 alt="Spider-Man Mode"
-                                 class="absolute inset-2 w-[calc(100%-1rem)] h-[calc(100%-1rem)] object-cover rounded-full border-4 border-darkBg avatar-spiderman"
-                                 onerror="this.src='https://placehold.co/400x400/131b2e/ffffff?text=Spider-Man'">
-                            <!-- Split seam divider line -->
-                            <div class="avatar-seam absolute inset-2 rounded-full pointer-events-none"></div>
-                        </div>
-
-                        <!-- Floating badge -->
-                        <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-2 rounded-full bg-slate-900 border border-slate-700 text-xs font-semibold text-cyan-400 shadow-xl animate-float-slow">
-                            <i class="fa-solid fa-code mr-1"></i> Full Stack Dev
-                        </div>
-                    </div>
-
-                    <!-- Stats row -->
-                    <div class="absolute -right-4 lg:-right-10 top-1/2 -translate-y-1/2 flex flex-col gap-3 hidden lg:flex">
-                        <div class="px-4 py-3 bg-cardBg border border-slate-700 rounded-2xl text-center shadow-lg animate-float">
-                            <p class="text-2xl font-bold gradient-text">3+</p>
-                            <p class="text-xs text-slate-400 mt-0.5">Projects</p>
-                        </div>
-                        <div class="px-4 py-3 bg-cardBg border border-slate-700 rounded-2xl text-center shadow-lg animate-float-delay">
-                            <p class="text-2xl font-bold gradient-text">4th</p>
-                            <p class="text-xs text-slate-400 mt-0.5">Year IT</p>
-                        </div>
-                    </div>
+            <figure class="portrait reveal">
+                <div class="portrait-frame">
+                    <img src="assets/1.jpg" alt="Portrait of Erwin Semorio" width="1440" height="1440" fetchpriority="high">
                 </div>
+                <figcaption class="terminal mono" aria-hidden="true">
+                    <span class="accent">$</span> whoami<br>
+                    full-stack developer<br>
+                    <span class="accent">$</span> location<br>
+                    Cebu City, PH<span class="cursor"></span>
+                </figcaption>
+            </figure>
+        </section>
 
+        <!-- ═══ STACK ═══ -->
+        <section class="section container" id="stack">
+            <header class="section-head reveal">
+                <p class="eyebrow mono">01. Capabilities</p>
+                <h2>The stack I ship with</h2>
+                <p>Modern, well-supported tools, so your app stays easy to maintain and extend.</p>
+            </header>
+            <div class="stack-grid">
+                <article class="card reveal">
+                    <h3>Frontend &amp; Styling</h3>
+                    <p>Responsive interfaces that work on any screen.</p>
+                    <ul class="tags">
+                        <li>Next.js (App Router)</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>HTML / CSS / JS</li>
+                    </ul>
+                </article>
+                <article class="card reveal">
+                    <h3>Backend &amp; Database</h3>
+                    <p>Structured data and server logic you can rely on.</p>
+                    <ul class="tags">
+                        <li>Neon Serverless PostgreSQL</li><li>Prisma ORM</li><li>Node.js</li>
+                    </ul>
+                </article>
+                <article class="card reveal">
+                    <h3>Deployment &amp; Tools</h3>
+                    <p>From a commit to a live URL.</p>
+                    <ul class="tags">
+                        <li>Vercel</li><li>Git / GitHub</li><li>VS Code</li>
+                    </ul>
+                </article>
             </div>
         </section>
 
-        <!-- ═══ TECH STACK / SKILLS SECTION ═══ -->
-        <section id="skills" class="py-20 border-t border-slate-800/60">
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3 reveal">
-                <h2 class="text-3xl sm:text-4xl font-bold text-white">Tech Stack</h2>
-                <div class="w-20 h-1 bg-gradient-brand mx-auto rounded-full"></div>
-                <p class="text-slate-400 text-sm sm:text-base">
-                    Technologies and tools I work with on a regular basis.
-                </p>
-            </div>
+        <!-- ═══ PROJECTS ═══ -->
+        <section class="section container" id="projects">
+            <header class="section-head reveal">
+                <p class="eyebrow mono">02. Selected work</p>
+                <h2>Featured projects</h2>
+                <p>Real problems, and what I built to solve them.</p>
+            </header>
 
-            <!-- Tech Badges Grid -->
-            <div class="max-w-5xl mx-auto">
-                <!-- Frontend -->
-                <div class="mb-10 reveal">
-                    <p class="text-xs font-bold uppercase tracking-widest text-cyan-400 mb-5 text-center">Frontend</p>
-                    <div class="flex flex-wrap justify-center gap-4">
-                        <div class="tech-badge flex items-center gap-2 px-5 py-2.5 rounded-full bg-cardBg border border-slate-700 text-sm font-medium text-slate-200">
-                            <i class="fa-brands fa-html5 text-orange-400 text-lg"></i> HTML5
-                        </div>
-                        <div class="tech-badge flex items-center gap-2 px-5 py-2.5 rounded-full bg-cardBg border border-slate-700 text-sm font-medium text-slate-200">
-                            <i class="fa-brands fa-css3-alt text-blue-400 text-lg"></i> CSS3
-                        </div>
-                        <div class="tech-badge flex items-center gap-2 px-5 py-2.5 rounded-full bg-cardBg border border-slate-700 text-sm font-medium text-slate-200">
-                            <i class="fa-brands fa-js text-yellow-400 text-lg"></i> JavaScript
-                        </div>
-                        <div class="tech-badge flex items-center gap-2 px-5 py-2.5 rounded-full bg-cardBg border border-slate-700 text-sm font-medium text-slate-200">
-                            <i class="fa-brands fa-react text-cyan-400 text-lg"></i> React
-                        </div>
-                        <div class="tech-badge flex items-center gap-2 px-5 py-2.5 rounded-full bg-cardBg border border-slate-700 text-sm font-medium text-slate-200">
-                            <span class="text-teal-400 font-bold text-xs">TW</span> Tailwind CSS
-                        </div>
-                        <div class="tech-badge flex items-center gap-2 px-5 py-2.5 rounded-full bg-cardBg border border-slate-700 text-sm font-medium text-slate-200">
-                            <i class="fa-brands fa-bootstrap text-purple-400 text-lg"></i> Bootstrap
-                        </div>
+            <div class="bento">
+                <article class="card project project-wide reveal">
+                    <p class="project-type mono">Full-stack web app · Role-based</p>
+                    <h3>ICE TEMPLE: Daily Packing &amp; Delivery Reminder System</h3>
+                    <dl>
+                        <div><dt>Problem</dt><dd>Daily ice packing and deliveries need every person to know what to do, and when.</dd></div>
+                        <div><dt>Solution</dt><dd>One reminder system with separate views for Admins, Ice Packers and Delivery Riders.</dd></div>
+                    </dl>
+                    <div class="roles mono" aria-hidden="true">
+                        <span>admin</span><i></i><span>ice_packer</span><i></i><span>delivery_rider</span>
                     </div>
-                </div>
+                    <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Prisma</li><li>Neon PostgreSQL</li><li>Vercel</li></ul>
+                    <!-- Add your Live Demo / GitHub links here: <a class="btn btn-ghost btn-sm" href="URL">Live Demo</a> -->
+                    <div class="actions">
+                        <a href="#contact" class="btn btn-primary btn-sm" data-subject="ICE TEMPLE walkthrough">Request a walkthrough</a>
+                    </div>
+                </article>
 
-                <!-- Backend -->
-                <div class="mb-10 reveal delay-100">
-                    <p class="text-xs font-bold uppercase tracking-widest text-purple-400 mb-5 text-center">Backend</p>
-                    <div class="flex flex-wrap justify-center gap-4">
-                        <div class="tech-badge flex items-center gap-2 px-5 py-2.5 rounded-full bg-cardBg border border-slate-700 text-sm font-medium text-slate-200">
-                            <i class="fa-brands fa-php text-indigo-400 text-lg"></i> PHP
-                        </div>
-                        <div class="tech-badge flex items-center gap-2 px-5 py-2.5 rounded-full bg-cardBg border border-slate-700 text-sm font-medium text-slate-200">
-                            <span class="text-blue-400 font-bold text-xs">.NET</span> ASP.NET Core
-                        </div>
-                        <div class="tech-badge flex items-center gap-2 px-5 py-2.5 rounded-full bg-cardBg border border-slate-700 text-sm font-medium text-slate-200">
-                            <i class="fa-brands fa-node text-green-400 text-lg"></i> Node.js
-                        </div>
-                        <div class="tech-badge flex items-center gap-2 px-5 py-2.5 rounded-full bg-cardBg border border-slate-700 text-sm font-medium text-slate-200">
-                            <span class="text-purple-400 font-bold text-xs">C#</span> C Sharp
-                        </div>
+                <article class="card project reveal">
+                    <p class="project-type mono">Embedded · AI · Team project</p>
+                    <h3>Smart Speaker AI Assistant System</h3>
+                    <dl>
+                        <div><dt>Goal</dt><dd>A sound system you can interact with as an AI assistant.</dd></div>
+                        <div><dt>Approach</dt><dd>A collaborative build combining embedded hardware, audio and AI.</dd></div>
+                    </dl>
+                    <ul class="tags"><li>Embedded</li><li>AI Assistant</li><li>Audio</li></ul>
+                    <div class="actions">
+                        <a href="#contact" class="btn btn-ghost btn-sm" data-subject="Smart Speaker project">Ask about it</a>
                     </div>
-                </div>
+                </article>
 
-                <!-- Database & Tools -->
-                <div class="reveal delay-200">
-                    <p class="text-xs font-bold uppercase tracking-widest text-pink-400 mb-5 text-center">Database &amp; Tools</p>
-                    <div class="flex flex-wrap justify-center gap-4">
-                        <div class="tech-badge flex items-center gap-2 px-5 py-2.5 rounded-full bg-cardBg border border-slate-700 text-sm font-medium text-slate-200">
-                            <i class="fa-solid fa-database text-orange-400 text-lg"></i> MySQL
-                        </div>
-                        <div class="tech-badge flex items-center gap-2 px-5 py-2.5 rounded-full bg-cardBg border border-slate-700 text-sm font-medium text-slate-200">
-                            <i class="fa-solid fa-server text-blue-400 text-lg"></i> SQL Server
-                        </div>
-                        <div class="tech-badge flex items-center gap-2 px-5 py-2.5 rounded-full bg-cardBg border border-slate-700 text-sm font-medium text-slate-200">
-                            <i class="fa-brands fa-git-alt text-orange-500 text-lg"></i> Git
-                        </div>
-                        <div class="tech-badge flex items-center gap-2 px-5 py-2.5 rounded-full bg-cardBg border border-slate-700 text-sm font-medium text-slate-200">
-                            <i class="fa-brands fa-github text-slate-300 text-lg"></i> GitHub
-                        </div>
-                        <div class="tech-badge flex items-center gap-2 px-5 py-2.5 rounded-full bg-cardBg border border-slate-700 text-sm font-medium text-slate-200">
-                            <i class="fa-brands fa-figma text-pink-400 text-lg"></i> Figma
-                        </div>
-                        <div class="tech-badge flex items-center gap-2 px-5 py-2.5 rounded-full bg-cardBg border border-slate-700 text-sm font-medium text-slate-200">
-                            <i class="fa-brands fa-google text-orange-400 text-lg"></i> Firebase
-                        </div>
-                    </div>
-                </div>
-            </div>
+                <article class="card project reveal">
+                    <p class="project-type mono">Web application</p>
+                    <h3>CCS Sit-In Monitoring System</h3>
+                    <p>Tracks laboratory sit-in hours, lab rules, reservation requests and feedback for computer studies students.</p>
+                    <ul class="tags"><li>PHP</li><li>MySQL</li><li>Bootstrap</li></ul>
+                </article>
 
-            <!-- Proficiency Bars -->
-            <div class="max-w-3xl mx-auto mt-16 space-y-5 reveal">
-                <h3 class="text-xl font-bold text-white text-center mb-8">Proficiency Levels</h3>
+                <article class="card project reveal">
+                    <p class="project-type mono">Desktop &amp; web</p>
+                    <h3>BookStore Management App</h3>
+                    <p>Sales tracking, catalog search, customer order logs and checkout flows.</p>
+                    <ul class="tags"><li>ASP.NET Core</li><li>C#</li><li>SQL Server</li></ul>
+                </article>
 
-                <div class="skill-item space-y-2">
-                    <div class="flex justify-between text-sm">
-                        <span class="text-slate-300 font-medium">HTML / CSS / Tailwind</span>
-                        <span class="text-cyan-400 font-semibold">90%</span>
-                    </div>
-                    <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
-                        <div class="skill-bar-fill h-full rounded-full bg-gradient-brand" data-width="90"></div>
-                    </div>
-                </div>
+                <article class="card project reveal">
+                    <p class="project-type mono">Mobile app</p>
+                    <h3>Mobile Museum Booking</h3>
+                    <p>Ticket reservations with QR code tickets, exhibit previews and visit scheduling.</p>
+                    <ul class="tags"><li>React Native</li><li>Firebase</li><li>Tailwind CSS</li></ul>
+                </article>
 
-                <div class="skill-item space-y-2">
-                    <div class="flex justify-between text-sm">
-                        <span class="text-slate-300 font-medium">JavaScript / React</span>
-                        <span class="text-cyan-400 font-semibold">78%</span>
+                <!-- To add a project: copy one <article class="card project reveal"> block above. -->
+                <article class="card project project-next project-full reveal">
+                    <p class="project-type mono">// next_project</p>
+                    <h3>Your project could be here</h3>
+                    <p>Have a workflow that still runs on paper, chat threads or spreadsheets? Let's turn it into an app.</p>
+                    <div class="actions">
+                        <a href="#contact" class="btn btn-primary btn-sm" data-subject="New project">Start a project</a>
+                        <a href="https://github.com/awinsems" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">View my GitHub</a>
                     </div>
-                    <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
-                        <div class="skill-bar-fill h-full rounded-full bg-gradient-brand" data-width="78"></div>
-                    </div>
-                </div>
-
-                <div class="skill-item space-y-2">
-                    <div class="flex justify-between text-sm">
-                        <span class="text-slate-300 font-medium">PHP / MySQL</span>
-                        <span class="text-cyan-400 font-semibold">82%</span>
-                    </div>
-                    <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
-                        <div class="skill-bar-fill h-full rounded-full bg-gradient-brand" data-width="82"></div>
-                    </div>
-                </div>
-
-                <div class="skill-item space-y-2">
-                    <div class="flex justify-between text-sm">
-                        <span class="text-slate-300 font-medium">ASP.NET Core / C#</span>
-                        <span class="text-cyan-400 font-semibold">70%</span>
-                    </div>
-                    <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
-                        <div class="skill-bar-fill h-full rounded-full bg-gradient-brand" data-width="70"></div>
-                    </div>
-                </div>
-
-                <div class="skill-item space-y-2">
-                    <div class="flex justify-between text-sm">
-                        <span class="text-slate-300 font-medium">React Native / Mobile</span>
-                        <span class="text-cyan-400 font-semibold">65%</span>
-                    </div>
-                    <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
-                        <div class="skill-bar-fill h-full rounded-full bg-gradient-brand" data-width="65"></div>
-                    </div>
-                </div>
-
-                <div class="skill-item space-y-2">
-                    <div class="flex justify-between text-sm">
-                        <span class="text-slate-300 font-medium">UI/UX Design (Figma)</span>
-                        <span class="text-cyan-400 font-semibold">75%</span>
-                    </div>
-                    <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
-                        <div class="skill-bar-fill h-full rounded-full bg-gradient-brand" data-width="75"></div>
-                    </div>
-                </div>
+                </article>
             </div>
         </section>
 
-        <!-- ═══ EXPERIENCE SECTION ═══ -->
-        <section id="experience" class="py-20 border-t border-slate-800/60">
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3 reveal">
-                <h2 class="text-3xl sm:text-4xl font-bold text-white">Experience &amp; Roles</h2>
-                <div class="w-20 h-1 bg-gradient-brand mx-auto rounded-full"></div>
-                <p class="text-slate-400 text-sm sm:text-base">
-                    Core technical domains honed through academic coursework and practical software development.
-                </p>
+        <!-- ═══ ABOUT ═══ -->
+        <section class="section container about" id="about">
+            <div class="reveal">
+                <p class="eyebrow mono">03. About me</p>
+                <h2>A developer who cares about what happens after launch</h2>
+                <p>I'm a BSIT student and full-stack developer based in Cebu City, Philippines. I turn ideas into reliable, production-ready web apps, from the database schema to the deployed page.</p>
+                <p>You get clear communication, regular progress you can click through, and code that the next developer can read.</p>
+                <ul class="checks">
+                    <li>Role-based dashboards and internal tools</li>
+                    <li>Business websites and web apps</li>
+                    <li>Database design and deployment on Vercel</li>
+                </ul>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-
-                <!-- Card 1 -->
-                <div class="gradient-border p-6 flex flex-col items-center text-center space-y-4 hover:translate-y-[-6px] transition-all duration-300 reveal delay-100">
-                    <div class="w-16 h-16 rounded-2xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 text-2xl">
-                        <i class="fa-solid fa-code"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Development</span>
-                        <h3 class="text-lg font-bold text-white mt-1">Full Stack Dev</h3>
-                    </div>
-                    <p class="text-sm text-slate-400 leading-relaxed">
-                        Building end-to-end web applications with modern frontend frameworks and robust backend databases.
-                    </p>
-                    <span class="inline-block mt-auto text-xs px-3 py-1 rounded-full bg-slate-800 text-slate-300 font-medium">BS IT - 4th Year</span>
-                </div>
-
-                <!-- Card 2 -->
-                <div class="gradient-border p-6 flex flex-col items-center text-center space-y-4 hover:translate-y-[-6px] transition-all duration-300 reveal delay-200">
-                    <div class="w-16 h-16 rounded-2xl bg-purple-500/10 flex items-center justify-center text-purple-400 text-2xl">
-                        <i class="fa-solid fa-diagram-project"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-semibold uppercase tracking-wider text-purple-400">Architecture</span>
-                        <h3 class="text-lg font-bold text-white mt-1">System Design</h3>
-                    </div>
-                    <p class="text-sm text-slate-400 leading-relaxed">
-                        Designing database schemas, system workflows, and scalable application architecture for campus systems.
-                    </p>
-                    <span class="inline-block mt-auto text-xs px-3 py-1 rounded-full bg-slate-800 text-slate-300 font-medium">BS IT - Academic Projects</span>
-                </div>
-
-                <!-- Card 3 -->
-                <div class="gradient-border p-6 flex flex-col items-center text-center space-y-4 hover:translate-y-[-6px] transition-all duration-300 reveal delay-300">
-                    <div class="w-16 h-16 rounded-2xl bg-pink-500/10 flex items-center justify-center text-pink-400 text-2xl">
-                        <i class="fa-solid fa-laptop-code"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-semibold uppercase tracking-wider text-pink-400">UI/UX</span>
-                        <h3 class="text-lg font-bold text-white mt-1">Graphic &amp; Web Design</h3>
-                    </div>
-                    <p class="text-sm text-slate-400 leading-relaxed">
-                        Crafting intuitive interfaces, user workflows, and visual assets with clean layout compositions.
-                    </p>
-                    <span class="inline-block mt-auto text-xs px-3 py-1 rounded-full bg-slate-800 text-slate-300 font-medium">UI / Layout Specialist</span>
-                </div>
-
-                <!-- Card 4 -->
-                <div class="gradient-border p-6 flex flex-col items-center text-center space-y-4 hover:translate-y-[-6px] transition-all duration-300 reveal delay-400">
-                    <div class="w-16 h-16 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-400 text-2xl">
-                        <i class="fa-solid fa-list-check"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-semibold uppercase tracking-wider text-blue-400">Management</span>
-                        <h3 class="text-lg font-bold text-white mt-1">Content Manager</h3>
-                    </div>
-                    <p class="text-sm text-slate-400 leading-relaxed">
-                        Managing site content, documentation, project repositories, and technical media assets effectively.
-                    </p>
-                    <span class="inline-block mt-auto text-xs px-3 py-1 rounded-full bg-slate-800 text-slate-300 font-medium">2+ Years Experience</span>
-                </div>
-
+            <div class="card identity reveal">
+                <button type="button" class="split" id="split" aria-pressed="false" aria-label="Toggle creative mode photo">
+                    <img class="split-base" src="assets/1.jpg" alt="" width="1440" height="1440" loading="lazy">
+                    <img class="split-alt" src="assets/spiderwin.jpg" alt="" width="960" height="960" loading="lazy">
+                </button>
+                <p class="mono"><span class="accent">creative_mode</span> · hover or tap the photo</p>
             </div>
         </section>
 
-        <!-- ═══ PROJECTS SECTION ═══ -->
-        <section id="projects" class="py-20 border-t border-slate-800/60">
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3 reveal">
-                <h2 class="text-3xl sm:text-4xl font-bold text-white">Featured Projects</h2>
-                <div class="w-20 h-1 bg-gradient-brand mx-auto rounded-full"></div>
-                <p class="text-slate-400 text-sm sm:text-base">
-                    A selection of real-world software applications and systems I have engineered.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-
-                <!-- Project 1 -->
-                <div class="project-card bg-cardBg rounded-2xl overflow-hidden border border-slate-800 hover:border-cyan-500/40 flex flex-col group hover:shadow-2xl hover:shadow-cyan-500/10 reveal delay-100">
-                    <div class="relative overflow-hidden h-48 bg-slate-900">
-                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80"
-                             alt="CCS Sit-In Monitoring System"
-                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                             onerror="this.src='https://placehold.co/600x400/131b2e/ffffff?text=Sit-In+Monitoring'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent"></div>
-                        <div class="absolute inset-0 bg-slate-950/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
-                            <a href="#" class="p-3 bg-white text-slate-900 rounded-full hover:bg-cyan-400 transition transform hover:scale-110" title="Live Demo">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </a>
-                            <a href="#" class="p-3 bg-slate-900 text-white rounded-full hover:bg-slate-800 border border-slate-700 transition transform hover:scale-110" title="View Code">
-                                <i class="fa-brands fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <div class="flex items-center gap-2 mb-3">
-                            <span class="text-xs px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-400 font-medium">PHP</span>
-                            <span class="text-xs px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-400 font-medium">MySQL</span>
-                            <span class="text-xs px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 font-medium">Bootstrap</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-2">
-                            CCS Sit-In Monitoring System
-                        </h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            A laboratory session tracking application for computer studies students, managing sit-in hours, lab rules, reservation requests, and feedback.
-                        </p>
-                        <div class="mt-auto pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
-                            <span><i class="fa-solid fa-globe mr-1"></i> Web Application</span>
-                            <a href="#" class="text-cyan-400 font-semibold hover:underline inline-flex items-center gap-1">
-                                Details <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 2 -->
-                <div class="project-card bg-cardBg rounded-2xl overflow-hidden border border-slate-800 hover:border-purple-500/40 flex flex-col group hover:shadow-2xl hover:shadow-purple-500/10 reveal delay-200">
-                    <div class="relative overflow-hidden h-48 bg-slate-900">
-                        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80"
-                             alt="BookStore Management App"
-                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                             onerror="this.src='https://placehold.co/600x400/131b2e/ffffff?text=BookStore+App'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent"></div>
-                        <div class="absolute inset-0 bg-slate-950/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
-                            <a href="#" class="p-3 bg-white text-slate-900 rounded-full hover:bg-purple-400 transition transform hover:scale-110" title="Live Demo">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </a>
-                            <a href="#" class="p-3 bg-slate-900 text-white rounded-full hover:bg-slate-800 border border-slate-700 transition transform hover:scale-110" title="View Code">
-                                <i class="fa-brands fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <div class="flex items-center gap-2 mb-3">
-                            <span class="text-xs px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400 font-medium">ASP.NET Core</span>
-                            <span class="text-xs px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 font-medium">SQL Server</span>
-                            <span class="text-xs px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 font-medium">C#</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white group-hover:text-purple-400 transition-colors mb-2">
-                            BookStore Management App
-                        </h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            E-commerce and inventory platform featuring book sales tracking, digital catalog search, customer order logs, and integrated checkout flows.
-                        </p>
-                        <div class="mt-auto pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
-                            <span><i class="fa-solid fa-desktop mr-1"></i> Desktop &amp; Web</span>
-                            <a href="#" class="text-purple-400 font-semibold hover:underline inline-flex items-center gap-1">
-                                Details <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 3 -->
-                <div class="project-card bg-cardBg rounded-2xl overflow-hidden border border-slate-800 hover:border-pink-500/40 flex flex-col group hover:shadow-2xl hover:shadow-pink-500/10 reveal delay-300">
-                    <div class="relative overflow-hidden h-48 bg-slate-900">
-                        <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=800&q=80"
-                             alt="Mobile Museum Booking System"
-                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                             onerror="this.src='https://placehold.co/600x400/131b2e/ffffff?text=Museum+Booking'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent"></div>
-                        <div class="absolute inset-0 bg-slate-950/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
-                            <a href="#" class="p-3 bg-white text-slate-900 rounded-full hover:bg-pink-400 transition transform hover:scale-110" title="Live Demo">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </a>
-                            <a href="#" class="p-3 bg-slate-900 text-white rounded-full hover:bg-slate-800 border border-slate-700 transition transform hover:scale-110" title="View Code">
-                                <i class="fa-brands fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1">
-                        <div class="flex items-center gap-2 mb-3">
-                            <span class="text-xs px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-400 font-medium">React Native</span>
-                            <span class="text-xs px-2.5 py-1 rounded-md bg-orange-500/10 text-orange-400 font-medium">Firebase</span>
-                            <span class="text-xs px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 font-medium">Tailwind</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white group-hover:text-pink-400 transition-colors mb-2">
-                            Mobile Museum Booking
-                        </h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            Cross-platform mobile ticket reservation app featuring QR code ticket generation, virtual exhibit previews, and visit scheduling.
-                        </p>
-                        <div class="mt-auto pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
-                            <span><i class="fa-solid fa-mobile-screen mr-1"></i> Mobile App</span>
-                            <a href="#" class="text-pink-400 font-semibold hover:underline inline-flex items-center gap-1">
-                                Details <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- View All Button -->
-            <div class="text-center mt-12 reveal">
-                <a href="https://github.com/erwin-semorio" target="_blank"
-                   class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border-2 border-slate-700 hover:border-cyan-500/50 text-slate-200 font-semibold hover:bg-slate-800/50 transition-all duration-300 transform hover:-translate-y-1">
-                    <i class="fa-brands fa-github"></i>
-                    View All on GitHub
-                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                </a>
-            </div>
+        <!-- ═══ PROCESS ═══ -->
+        <section class="section container" id="process">
+            <header class="section-head reveal">
+                <p class="eyebrow mono">04. How I work</p>
+                <h2>Three steps from idea to live app</h2>
+            </header>
+            <ol class="steps">
+                <li class="card reveal">
+                    <span class="step-num mono">01.</span>
+                    <h3>Plan &amp; Architect</h3>
+                    <p>We agree on goals, users and scope. I map the screens and database before writing code.</p>
+                </li>
+                <li class="card reveal">
+                    <span class="step-num mono">02.</span>
+                    <h3>Build &amp; Iterate</h3>
+                    <p>I ship in small pieces, so you can try features early and steer the result.</p>
+                </li>
+                <li class="card reveal">
+                    <span class="step-num mono">03.</span>
+                    <h3>Deploy &amp; Support</h3>
+                    <p>I put it live, check it on real devices and help with fixes and improvements.</p>
+                </li>
+            </ol>
         </section>
 
-        <!-- ═══ CONTACT SECTION ═══ -->
-        <section id="contact" class="py-20 border-t border-slate-800/60">
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3 reveal">
-                <h2 class="text-3xl sm:text-4xl font-bold text-white">Get In Touch</h2>
-                <div class="w-20 h-1 bg-gradient-brand mx-auto rounded-full"></div>
-                <p class="text-slate-400 text-sm sm:text-base">
-                    Have a project in mind or want to collaborate? Feel free to drop a message!
-                </p>
-            </div>
+        <!-- ═══ CONTACT ═══ -->
+        <section class="section container" id="contact">
+            <div class="card contact reveal">
+                <div>
+                    <p class="eyebrow mono">05. Contact</p>
+                    <h2>Have an idea? <span class="gradient-text">Let's build it.</span></h2>
+                    <p>Tell me what you need, your timeline and budget range. I'm open to freelance projects and full-time roles.</p>
 
-            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-8 bg-cardBg p-8 sm:p-10 rounded-3xl border border-slate-800 shadow-2xl reveal">
-
-                <!-- Contact Info Column -->
-                <div class="md:col-span-2 space-y-6 flex flex-col justify-between">
-                    <div>
-                        <h3 class="text-2xl font-bold text-white mb-2">Let's Connect</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed">
-                            I am open to software development opportunities, internship roles, and freelance projects.
-                        </p>
+                    <!-- Your email lives here. Change BOTH the href and the visible text. -->
+                    <div class="email-box">
+                        <a id="email-link" class="mono" href="mailto:erwin.semorio@example.com">erwin.semorio@example.com</a>
+                        <button type="button" class="btn btn-ghost btn-sm" id="copy-email">Copy email</button>
                     </div>
+                    <p class="form-note" id="copy-status" role="status"></p>
 
-                    <div class="space-y-4">
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-cyan-400 text-lg">
-                                <i class="fa-solid fa-envelope"></i>
-                            </div>
-                            <div>
-                                <p class="text-xs text-slate-400 uppercase font-semibold">Email</p>
-                                <a href="mailto:erwin.semorio@example.com" class="text-slate-200 text-sm font-medium hover:text-cyan-400 transition">erwin.semorio@example.com</a>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-purple-400 text-lg">
-                                <i class="fa-solid fa-location-dot"></i>
-                            </div>
-                            <div>
-                                <p class="text-xs text-slate-400 uppercase font-semibold">Location</p>
-                                <p class="text-slate-200 text-sm font-medium">Philippines 🇵🇭</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-pink-400 text-lg">
-                                <i class="fa-solid fa-clock"></i>
-                            </div>
-                            <div>
-                                <p class="text-xs text-slate-400 uppercase font-semibold">Response Time</p>
-                                <p class="text-slate-200 text-sm font-medium">Within 24 hours</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Social Icons -->
-                    <div class="pt-4 border-t border-slate-800">
-                        <p class="text-xs text-slate-400 font-semibold uppercase mb-3">Follow Me</p>
-                        <div class="flex items-center gap-4">
-                            <a href="https://github.com/erwin-semorio" target="_blank"
-                               class="w-10 h-10 rounded-full bg-slate-800/80 hover:bg-cyan-500/20 hover:text-cyan-400 flex items-center justify-center transition-all hover:scale-110">
-                                <i class="fa-brands fa-github text-lg"></i>
-                            </a>
-                            <a href="https://linkedin.com" target="_blank"
-                               class="w-10 h-10 rounded-full bg-slate-800/80 hover:bg-blue-500/20 hover:text-blue-400 flex items-center justify-center transition-all hover:scale-110">
-                                <i class="fa-brands fa-linkedin text-lg"></i>
-                            </a>
-                            <a href="https://facebook.com" target="_blank"
-                               class="w-10 h-10 rounded-full bg-slate-800/80 hover:bg-blue-500/20 hover:text-blue-400 flex items-center justify-center transition-all hover:scale-110">
-                                <i class="fa-brands fa-facebook text-lg"></i>
-                            </a>
-                        </div>
+                    <div class="actions">
+                        <a href="https://github.com/awinsems" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">GitHub</a>
                     </div>
                 </div>
 
-                <!-- Form Column -->
-                <form id="contact-form" class="md:col-span-3 space-y-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label for="name" class="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-2">Your Name</label>
-                            <input type="text" id="name" required placeholder="John Doe"
-                                   class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition">
-                        </div>
-                        <div>
-                            <label for="email" class="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-2">Your Email</label>
-                            <input type="email" id="email" required placeholder="john@example.com"
-                                   class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="subject" class="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-2">Subject</label>
-                        <input type="text" id="subject" placeholder="Project Inquiry / Collaboration"
-                               class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition">
-                    </div>
-
-                    <div>
-                        <label for="message" class="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-2">Message</label>
-                        <textarea id="message" rows="5" required placeholder="Write your message here..."
-                                  class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition resize-none"></textarea>
-                    </div>
-
-                    <button type="submit"
-                            class="w-full py-3.5 rounded-xl bg-gradient-brand hover:bg-gradient-brand-hover text-white font-semibold shadow-lg shadow-cyan-500/20 transition duration-300 transform hover:scale-[1.02] flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-paper-plane"></i>
-                        Send Message
-                    </button>
-
-                    <!-- Alert container -->
-                    <div id="form-alert" class="hidden p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm text-center">
-                        <i class="fa-solid fa-circle-check mr-2"></i>
-                        Thank you! Your message has been sent. I'll get back to you within 24 hours.
-                    </div>
+                <form id="contact-form">
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" autocomplete="name" required>
+                    <label for="email">Your email</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required>
+                    <label for="subject">Subject</label>
+                    <input id="subject" name="subject" type="text" placeholder="New project">
+                    <label for="message">Project details</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                    <button type="submit" class="btn btn-primary">Send message</button>
+                    <p class="form-note" id="form-status" role="status">Opens your email app with the message filled in.</p>
                 </form>
             </div>
         </section>
-
     </main>
 
-    <!-- ══════════════════════════════════════
-         FOOTER
-    ══════════════════════════════════════ -->
-    <footer class="mt-12 border-t border-slate-800/80">
-        <div class="container mx-auto px-6 md:px-12 lg:px-20 py-10">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-                <!-- Brand -->
-                <a href="#about" class="text-xl font-bold text-white hover:scale-105 transition-transform inline-block">
-                    Wenex<span class="gradient-text">.dev</span>
-                </a>
-                <!-- Nav -->
-                <div class="flex items-center gap-6 text-sm text-slate-400">
-                    <a href="#about" class="hover:text-white transition">About</a>
-                    <a href="#skills" class="hover:text-white transition">Skills</a>
-                    <a href="#experience" class="hover:text-white transition">Experience</a>
-                    <a href="#projects" class="hover:text-white transition">Projects</a>
-                    <a href="#contact" class="hover:text-white transition">Contact</a>
-                </div>
-                <!-- Socials -->
-                <div class="flex items-center gap-4 text-slate-400">
-                    <a href="https://github.com/erwin-semorio" target="_blank" aria-label="GitHub" class="hover:text-white hover:scale-110 transition-all text-lg"><i class="fa-brands fa-github"></i></a>
-                    <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn" class="hover:text-white hover:scale-110 transition-all text-lg"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="https://facebook.com" target="_blank" aria-label="Facebook" class="hover:text-white hover:scale-110 transition-all text-lg"><i class="fa-brands fa-facebook"></i></a>
-                    <a href="mailto:erwin.semorio@example.com" aria-label="Email" class="hover:text-white hover:scale-110 transition-all text-lg"><i class="fa-solid fa-envelope"></i></a>
-                </div>
-            </div>
-            <div class="mt-6 pt-6 border-t border-slate-800/60 text-center text-xs text-slate-500">
-                <p>&copy; <span id="year"></span> Erwin Semorio. Crafted with ❤️ using Tailwind CSS &amp; JavaScript.</p>
-            </div>
-        </div>
+    <footer class="footer container">
+        <p>&copy; <span id="year">2027</span> Erwin Semorio · Cebu City, Philippines</p>
+        <a href="#home">Back to top ↑</a>
     </footer>
-
-    <!-- BACK TO TOP BUTTON -->
-    <button id="back-to-top" aria-label="Back to top"
-            class="w-12 h-12 rounded-full bg-gradient-brand text-white shadow-lg shadow-cyan-500/30 flex items-center justify-center hover:scale-110 transition-transform">
-        <i class="fa-solid fa-chevron-up"></i>
-    </button>
-
-    <!-- ══════════════════════════════════════
-         SCRIPTS
-    ══════════════════════════════════════ -->
-    <script>
-    // ── 1. Dynamic Copyright Year ──────────────────────────
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // ── 2. Mobile Navigation Toggle ───────────────────────
-    const menuToggleBtn = document.getElementById('menu-toggle');
-    const mobileMenu    = document.getElementById('mobile-menu');
-    const menuIcon      = document.getElementById('menu-icon');
-    const mobileLinks   = document.querySelectorAll('.mobile-nav-link');
-
-    menuToggleBtn.addEventListener('click', () => {
-        const isHidden = mobileMenu.classList.contains('hidden');
-        if (isHidden) {
-            mobileMenu.classList.remove('hidden');
-            mobileMenu.classList.add('flex');
-            menuIcon.classList.replace('fa-bars', 'fa-xmark');
-        } else {
-            mobileMenu.classList.add('hidden');
-            mobileMenu.classList.remove('flex');
-            menuIcon.classList.replace('fa-xmark', 'fa-bars');
-        }
-    });
-    mobileLinks.forEach(link => link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        mobileMenu.classList.remove('flex');
-        menuIcon.classList.replace('fa-xmark', 'fa-bars');
-    }));
-
-    // ── 3. Scroll-reveal (Intersection Observer) ──────────
-    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-            if (e.isIntersecting) {
-                e.target.classList.add('visible');
-                revealObserver.unobserve(e.target);
-            }
-        });
-    }, { threshold: 0.12 });
-    revealEls.forEach(el => revealObserver.observe(el));
-
-    // ── 4. Active Nav Link on Scroll ──────────────────────
-    const sections   = document.querySelectorAll('section[id]');
-    const navLinks   = document.querySelectorAll('.nav-link[data-section]');
-
-    function highlightNav() {
-        const scrollY = window.scrollY + 120;
-        sections.forEach(sec => {
-            if (scrollY >= sec.offsetTop && scrollY < sec.offsetTop + sec.offsetHeight) {
-                navLinks.forEach(link => {
-                    link.classList.toggle('active', link.dataset.section === sec.id);
-                });
-            }
-        });
-    }
-    window.addEventListener('scroll', highlightNav, { passive: true });
-
-    // ── 5. Animated Skill Bars ────────────────────────────
-    const skillSection = document.getElementById('skills');
-    let skillsAnimated = false;
-    const skillObserver = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-            if (e.isIntersecting && !skillsAnimated) {
-                skillsAnimated = true;
-                document.querySelectorAll('.skill-bar-fill').forEach(bar => {
-                    bar.style.width = bar.dataset.width + '%';
-                });
-            }
-        });
-    }, { threshold: 0.3 });
-    skillObserver.observe(skillSection);
-
-    // ── 6. Typing Effect ──────────────────────────────────
-    const typingEl    = document.getElementById('typing-text');
-    const typingWords = ['Full Stack Developer', 'UI/UX Enthusiast', 'Problem Solver', 'BS IT Student'];
-    let   wIndex = 0, cIndex = 0, deleting = false;
-
-    function typeLoop() {
-        const word    = typingWords[wIndex];
-        const display = deleting ? word.substring(0, cIndex - 1) : word.substring(0, cIndex + 1);
-        typingEl.textContent = display;
-        deleting ? cIndex-- : cIndex++;
-
-        let speed = deleting ? 60 : 100;
-        if (!deleting && cIndex === word.length) { speed = 2000; deleting = true; }
-        if (deleting && cIndex === 0)            { deleting = false; wIndex = (wIndex + 1) % typingWords.length; speed = 400; }
-        setTimeout(typeLoop, speed);
-    }
-    typeLoop();
-
-    // ── 7. Particle Canvas ────────────────────────────────
-    (function initParticles() {
-        const canvas = document.getElementById('particles-canvas');
-        const ctx    = canvas.getContext('2d');
-        let   W, H, particles = [];
-
-        function resize() {
-            W = canvas.width  = canvas.parentElement.offsetWidth;
-            H = canvas.height = canvas.parentElement.offsetHeight;
-        }
-        window.addEventListener('resize', resize);
-        resize();
-
-        const COUNT = 70;
-        for (let i = 0; i < COUNT; i++) {
-            particles.push({
-                x: Math.random() * W,
-                y: Math.random() * H,
-                r: Math.random() * 1.5 + 0.3,
-                dx: (Math.random() - 0.5) * 0.4,
-                dy: (Math.random() - 0.5) * 0.4,
-                alpha: Math.random() * 0.5 + 0.1,
-            });
-        }
-
-        function draw() {
-            ctx.clearRect(0, 0, W, H);
-            particles.forEach(p => {
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(0,157,255,${p.alpha})`;
-                ctx.fill();
-
-                p.x += p.dx; p.y += p.dy;
-                if (p.x < 0) p.x = W;
-                if (p.x > W) p.x = 0;
-                if (p.y < 0) p.y = H;
-                if (p.y > H) p.y = 0;
-            });
-
-            // Connect nearby particles
-            for (let i = 0; i < particles.length; i++) {
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx   = particles[i].x - particles[j].x;
-                    const dy   = particles[i].y - particles[j].y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 100) {
-                        ctx.beginPath();
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.strokeStyle = `rgba(0,157,255,${0.08 * (1 - dist / 100)})`;
-                        ctx.lineWidth   = 0.5;
-                        ctx.stroke();
-                    }
-                }
-            }
-            requestAnimationFrame(draw);
-        }
-        draw();
-    })();
-
-    // ── 8. Back to Top Button ─────────────────────────────
-    const backBtn = document.getElementById('back-to-top');
-    window.addEventListener('scroll', () => {
-        backBtn.classList.toggle('visible', window.scrollY > 400);
-    }, { passive: true });
-    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-    // ── 9. Contact Form Submit ────────────────────────────
-    const contactForm = document.getElementById('contact-form');
-    const formAlert   = document.getElementById('form-alert');
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        formAlert.classList.remove('hidden');
-        contactForm.reset();
-        setTimeout(() => formAlert.classList.add('hidden'), 6000);
-    });
-    </script>
 </body>
 </html>
