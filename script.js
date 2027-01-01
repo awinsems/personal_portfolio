@@ -1,99 +1,184 @@
-'use strict';
+/**
+ * Erwin Semorio — Portfolio Interactions
+ * Pure vanilla JS: sticky navbar, mobile drawer, IntersectionObserver reveals,
+ * active section tracking, card spotlight glow, and one-click email copy.
+ */
 
-document.documentElement.classList.add('js');
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Dynamic Year
+  const yearEl = document.getElementById('year');
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
 
-const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => document.querySelectorAll(selector);
+  // 2. Sticky Navbar Scroll State
+  const navbar = document.getElementById('navbar');
+  const updateNavbarState = () => {
+    if (!navbar) return;
+    navbar.classList.toggle('is-scrolled', window.scrollY > 24);
+  };
+  updateNavbarState();
+  window.addEventListener('scroll', updateNavbarState, { passive: true });
 
-$('#year').textContent = new Date().getFullYear();
+  // 3. Mobile Hamburger Menu
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileLinks = document.querySelectorAll('.mobile-menu__link, .mobile-menu__cta');
 
-/* ── Mobile menu ── */
-const menu = $('#menu');
-const menuBtn = $('#menu-btn');
+  const setMenuOpen = (isOpen) => {
+    if (!menuToggle || !mobileMenu) return;
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    mobileMenu.classList.toggle('is-open', isOpen);
+    mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+  };
 
-function setMenu(open) {
-    menu.classList.toggle('open', open);
-    menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-}
-
-menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
-menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
-document.addEventListener('click', (e) => { if (!e.target.closest('#nav')) setMenu(false); });
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && menu.classList.contains('open')) {
-        setMenu(false);
-        menuBtn.focus();
-    }
-});
-
-/* ── Scroll reveal + active nav link ── */
-if ('IntersectionObserver' in window) {
-    const reveal = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('visible');
-            reveal.unobserve(entry.target);
-        });
-    }, { threshold: 0.1 });
-    $$('.reveal').forEach((el) => reveal.observe(el));
-
-    const spy = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            $$('.menu > a:not(.btn)').forEach((link) => {
-                link.classList.toggle('active', link.hash === '#' + entry.target.id);
-            });
-        });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    $$('main section[id]').forEach((section) => spy.observe(section));
-} else {
-    $$('.reveal').forEach((el) => el.classList.add('visible'));
-}
-
-/* ── Spotlight on project cards ── */
-$$('.project').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-        const box = card.getBoundingClientRect();
-        card.style.setProperty('--x', `${e.clientX - box.left}px`);
-        card.style.setProperty('--y', `${e.clientY - box.top}px`);
+  if (menuToggle && mobileMenu) {
+    menuToggle.addEventListener('click', () => {
+      const currentlyOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      setMenuOpen(!currentlyOpen);
     });
-});
 
-/* ── Creative mode photo (tap / keyboard) ── */
-const split = $('#split');
-split.addEventListener('click', () => {
-    split.setAttribute('aria-pressed', String(split.getAttribute('aria-pressed') !== 'true'));
-});
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
 
-/* ── Prefill the subject from project buttons ── */
-$$('[data-subject]').forEach((link) => {
-    link.addEventListener('click', () => { $('#subject').value = link.dataset.subject; });
-});
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
 
-/* ── Copy email ── */
-const email = $('#email-link').getAttribute('href').replace('mailto:', '');
+    document.addEventListener('click', (e) => {
+      const target = e.target;
+      if (
+        menuToggle.getAttribute('aria-expanded') === 'true' &&
+        !mobileMenu.contains(target) &&
+        !menuToggle.contains(target)
+      ) {
+        setMenuOpen(false);
+      }
+    });
+  }
 
-$('#copy-email').addEventListener('click', async () => {
-    const status = $('#copy-status');
-    try {
-        await navigator.clipboard.writeText(email);
-        status.textContent = 'Email copied to clipboard.';
-    } catch {
-        const range = document.createRange();
-        range.selectNodeContents($('#email-link'));
-        getSelection().removeAllRanges();
-        getSelection().addRange(range);
-        status.textContent = 'Could not copy automatically. The address is selected, so copy it manually.';
-    }
-});
+  // 4. Scroll-Reveal Animations (IntersectionObserver)
+  const revealElements = document.querySelectorAll('.reveal');
+  if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
 
-/* ── Contact form: compose in the visitor's email app (no backend) ── */
-$('#contact-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const data = new FormData(e.target);
-    const subject = data.get('subject').trim() || 'Project inquiry';
-    const body = `${data.get('message')}\n\nFrom: ${data.get('name')} (${data.get('email')})`;
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    $('#form-status').textContent = `Opening your email app. If nothing happens, write to ${email}.`;
+    revealElements.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealElements.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // 5. Active Nav Link Highlighting
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link[data-section]');
+
+  if (sections.length > 0 && navLinks.length > 0 && 'IntersectionObserver' in window) {
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const activeId = entry.target.getAttribute('id');
+            navLinks.forEach((link) => {
+              link.classList.toggle('active', link.getAttribute('data-section') === activeId);
+            });
+          }
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px' }
+    );
+
+    sections.forEach((section) => sectionObserver.observe(section));
+  }
+
+  // 6. Mouse-Tracking Spotlight Glow on Project Cards
+  const projectCards = document.querySelectorAll('.project-card');
+  projectCards.forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mouse-x', `${x}px`);
+      card.style.setProperty('--mouse-y', `${y}px`);
+    });
+  });
+
+  // 7. One-Click Copy Email
+  const copyEmailBtn = document.getElementById('copy-email-btn');
+  const emailTextEl = document.getElementById('contact-email-text');
+
+  if (copyEmailBtn && emailTextEl) {
+    const originalHTML = copyEmailBtn.innerHTML;
+    let resetTimer = null;
+
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = emailTextEl.textContent.trim();
+      let copied = false;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        } catch {
+          copied = false;
+        }
+      }
+
+      if (!copied) {
+        const helper = document.createElement('textarea');
+        helper.value = email;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        try {
+          copied = document.execCommand('copy');
+        } catch {
+          copied = false;
+        }
+        document.body.removeChild(helper);
+      }
+
+      if (copied) {
+        copyEmailBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
+        copyEmailBtn.style.borderColor = 'rgba(16, 185, 129, 0.5)';
+        copyEmailBtn.style.color = '#34d399';
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          copyEmailBtn.innerHTML = originalHTML;
+          copyEmailBtn.style.borderColor = '';
+          copyEmailBtn.style.color = '';
+        }, 2200);
+      }
+    });
+  }
+
+  // 8. Contact Form Submission Feedback
+  const contactForm = document.getElementById('contact-form');
+  const formStatus = document.getElementById('form-status');
+
+  if (contactForm && formStatus) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formStatus.classList.add('is-visible');
+      contactForm.reset();
+
+      setTimeout(() => {
+        formStatus.classList.remove('is-visible');
+      }, 6000);
+    });
+  }
 });

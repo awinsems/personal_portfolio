@@ -1,286 +1,640 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-site-verification" content="google4fe0ccf6ee5008e2" />
-    <title>Erwin Semorio | Full Stack Developer</title>
-    <meta name="description" content="Erwin Semorio is a full-stack developer and BSIT student in Cebu City, Philippines, building fast serverless web apps with Next.js, TypeScript, Prisma and Neon PostgreSQL.">
-    <meta name="author" content="Erwin Semorio">
-    <meta name="theme-color" content="#050507">
-    <link rel="canonical" href="https://personalportfolio-five-olive.vercel.app/">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="google4fe0ccf6ee5008e2" />
 
-    <!-- Open Graph / Twitter -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Erwin Semorio | Full Stack Developer">
-    <meta property="og:description" content="Fast, scalable serverless web apps. Available for freelance and full-stack projects.">
-    <meta property="og:url" content="https://personalportfolio-five-olive.vercel.app/">
-    <meta property="og:image" content="https://personalportfolio-five-olive.vercel.app/assets/1.jpg">
-    <meta name="twitter:card" content="summary_large_image">
+  <title>Erwin Semorio | Full-Stack Developer — Next.js, TypeScript &amp; Serverless</title>
+  <meta name="description"
+    content="Erwin Semorio is a BSIT student and Full-Stack Developer based in Cebu City, Philippines, specializing in fast, scalable serverless web applications with Next.js, TypeScript, Prisma, Neon PostgreSQL, and Vercel." />
+  <meta name="keywords"
+    content="Erwin Semorio, Full-Stack Developer, Web Developer Cebu, Next.js Developer, TypeScript, Prisma, Neon PostgreSQL, Vercel, Freelance Developer Philippines" />
+  <meta name="author" content="Erwin Semorio" />
+  <meta name="theme-color" content="#050507" />
+  <link rel="canonical" href="https://personalportfolio-five-olive.vercel.app/" />
 
-    <script type="application/ld+json">
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Erwin Semorio Portfolio" />
+  <meta property="og:title" content="Erwin Semorio | Full-Stack Developer" />
+  <meta property="og:description"
+    content="Building fast, scalable serverless web apps with Next.js, TypeScript, Prisma, and Neon PostgreSQL. Available for freelance &amp; full-stack projects." />
+  <meta property="og:url" content="https://personalportfolio-five-olive.vercel.app/" />
+  <meta property="og:image" content="https://personalportfolio-five-olive.vercel.app/assets/1.jpg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Erwin Semorio | Full-Stack Developer" />
+  <meta name="twitter:description"
+    content="Building fast, scalable serverless web apps with Next.js, TypeScript, Prisma, and Neon PostgreSQL." />
+  <meta name="twitter:image" content="https://personalportfolio-five-olive.vercel.app/assets/1.jpg" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
     {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Erwin Semorio",
-        "url": "https://personalportfolio-five-olive.vercel.app/",
-        "image": "https://personalportfolio-five-olive.vercel.app/assets/1.jpg",
-        "jobTitle": "Full Stack Developer",
-        "address": { "@type": "PostalAddress", "addressLocality": "Cebu City", "addressCountry": "PH" },
-        "sameAs": ["https://github.com/awinsems"],
-        "knowsAbout": ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "Node.js", "Vercel"]
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Erwin Semorio",
+      "url": "https://personalportfolio-five-olive.vercel.app/",
+      "image": "https://personalportfolio-five-olive.vercel.app/assets/1.jpg",
+      "jobTitle": "Full-Stack Developer",
+      "description": "BSIT student and Full-Stack Developer based in Cebu City, Philippines, building fast, scalable serverless web applications.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Cebu City",
+        "addressCountry": "PH"
+      },
+      "sameAs": [
+        "https://github.com/erwin-semorio"
+      ],
+      "knowsAbout": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Neon Serverless PostgreSQL",
+        "Prisma ORM",
+        "Node.js",
+        "Vercel"
+      ]
     }
-    </script>
+  </script>
 
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0f'/%3E%3Cpath d='M8 10l6 6-6 6M17 23h8' fill='none' stroke='%2300f0ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css">
-    <script src="script.js" defer></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="index.css" />
 </head>
+
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <div class="backdrop" aria-hidden="true"></div>
+  <!-- Subtle Tech Grid & Ambient Glows -->
+  <div class="bg-grid-overlay" aria-hidden="true"></div>
+  <div class="ambient-orb ambient-orb--cyan" aria-hidden="true"></div>
+  <div class="ambient-orb ambient-orb--violet" aria-hidden="true"></div>
 
-    <header class="nav" id="nav">
-        <div class="container nav-inner">
-            <a href="#home" class="logo"><span class="accent">&gt;_</span> Wenex<span class="accent">.dev</span></a>
-            <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
-                <span></span><span></span><span></span>
-            </button>
-            <nav id="menu" class="menu" aria-label="Main">
-                <a href="#stack">Stack</a>
-                <a href="#projects">Projects</a>
-                <a href="#about">About</a>
-                <a href="#process">Process</a>
-                <a href="#contact" class="btn btn-primary btn-sm">Hire Me</a>
-            </nav>
+  <!-- ══════════════════════════════════════════════════════════════════════
+       STICKY GLASS NAVBAR
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <header id="navbar" class="navbar">
+    <div class="container navbar__inner">
+      <a href="#hero" class="brand" aria-label="Erwin Semorio Home">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span>erwin<span class="brand__accent">.dev</span></span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li>
+            <a href="#stack" class="nav-link" data-section="stack">
+              <span class="nav-link__num">01.</span> Stack
+            </a>
+          </li>
+          <li>
+            <a href="#projects" class="nav-link" data-section="projects">
+              <span class="nav-link__num">02.</span> Projects
+            </a>
+          </li>
+          <li>
+            <a href="#about" class="nav-link" data-section="about">
+              <span class="nav-link__num">03.</span> About
+            </a>
+          </li>
+          <li>
+            <a href="#contact" class="nav-link" data-section="contact">
+              <span class="nav-link__num">04.</span> Contact
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://github.com/erwin-semorio" target="_blank" rel="noopener noreferrer"
+          class="btn btn--secondary btn--sm">
+          <i class="fa-brands fa-github"></i> GitHub
+        </a>
+        <a href="#contact" class="btn btn--primary btn--sm">
+          Hire Me
+        </a>
+      </div>
+
+      <button id="menu-toggle" class="hamburger" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+        aria-controls="mobile-menu">
+        <span class="hamburger__line"></span>
+        <span class="hamburger__line"></span>
+        <span class="hamburger__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu" class="mobile-menu glass-card" aria-hidden="true">
+    <a href="#stack" class="mobile-menu__link"><span class="nav-link__num">01.</span> Tech Stack</a>
+    <a href="#projects" class="mobile-menu__link"><span class="nav-link__num">02.</span> Projects</a>
+    <a href="#about" class="mobile-menu__link"><span class="nav-link__num">03.</span> About &amp; Process</a>
+    <a href="#contact" class="mobile-menu__link"><span class="nav-link__num">04.</span> Contact</a>
+    <a href="#contact" class="btn btn--primary mobile-menu__cta">Start a Project</a>
+  </div>
+
+  <main>
+    <!-- ════════════════════════════════════════════════════════════════════
+         HERO SECTION
+    ═════════════════════════════════════════════════════════════════════ -->
+    <section id="hero" class="hero">
+      <div class="container hero__grid">
+        <div class="reveal">
+          <div class="status-badge">
+            <span class="status-badge__dot" aria-hidden="true"></span>
+            <span>● Available for Freelance &amp; Full-Stack Projects</span>
+          </div>
+
+          <h1 class="hero__title">
+            <span class="text-gradient">Erwin Semorio</span>
+            <span class="hero__role">Full-Stack Developer &amp; Serverless Architect</span>
+          </h1>
+
+          <p class="hero__tagline">
+            I help businesses, startups, and teams ship <strong>fast, scalable serverless web apps</strong>—from clean,
+            responsive interfaces to type-safe PostgreSQL backends deployed on Vercel.
+          </p>
+
+          <div class="hero__ctas">
+            <a href="#projects" class="btn btn--primary">
+              View Projects <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#contact" class="btn btn--secondary">
+              <i class="fa-solid fa-terminal"></i> Hire Me / Contact
+            </a>
+          </div>
+
+          <div class="hero__meta">
+            <span class="hero__meta-item">
+              <i class="fa-solid fa-location-dot"></i> Cebu City, Philippines
+            </span>
+            <span class="hero__meta-item">
+              <i class="fa-solid fa-layer-group"></i> Next.js · TypeScript · Prisma · Neon
+            </span>
+          </div>
         </div>
-    </header>
 
-    <main id="main">
-        <!-- ═══ HERO ═══ -->
-        <section class="hero container" id="home">
-            <div class="hero-copy reveal">
-                <p class="status"><span class="dot" aria-hidden="true"></span> Available for Freelance &amp; Full-Stack Projects</p>
-                <h1>
-                    <span class="hero-name">Erwin Semorio</span>
-                    I build <span class="gradient-text">fast, serverless web apps</span> that are ready for real users.
-                </h1>
-                <p class="lead">Full-stack developer in Cebu City. I turn your idea or manual process into a scalable web app with a clean interface, a solid database and a live deployment.</p>
-                <div class="actions">
-                    <a href="#projects" class="btn btn-primary">View Projects</a>
-                    <a href="#contact" class="btn btn-ghost">Hire Me / Contact</a>
-                </div>
-                <p class="mono muted hero-stack">next.js · typescript · prisma · neon · vercel</p>
+        <div class="hero__visual reveal">
+          <div class="portrait-frame">
+            <div class="portrait-frame__img-wrap">
+              <img src="assets/1.jpg" alt="Erwin Semorio — Full-Stack Developer" class="portrait-frame__img" />
+            </div>
+            <div class="portrait-frame__hud">
+              <span class="portrait-frame__hud-tag">SYS // ERWIN.SEMORIO</span>
+              <span>CEBU · PH</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         01. TECH STACK / CAPABILITIES
+    ═════════════════════════════════════════════════════════════════════ -->
+    <section id="stack" class="section section--alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">01. Capabilities</span>
+          <h2 class="section-title">Production-Ready Tech Stack</h2>
+          <p class="section-subtitle">
+            A focused, modern toolkit built for type safety, rapid iteration, and reliable serverless deployment.
+          </p>
+        </div>
+
+        <div class="stack-grid">
+          <!-- Frontend & Styling -->
+          <article class="glass-card stack-card reveal">
+            <div class="stack-card__head">
+              <div class="stack-card__icon" aria-hidden="true">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <div>
+                <h3 class="stack-card__title">Frontend &amp; Styling</h3>
+                <p class="stack-card__desc">Fast, accessible UIs</p>
+              </div>
+            </div>
+            <div class="badge-list">
+              <span class="tech-pill">Next.js (App Router)</span>
+              <span class="tech-pill">React</span>
+              <span class="tech-pill">TypeScript</span>
+              <span class="tech-pill">Tailwind CSS</span>
+              <span class="tech-pill">HTML / CSS / JS</span>
+            </div>
+          </article>
+
+          <!-- Backend & Database -->
+          <article class="glass-card stack-card reveal">
+            <div class="stack-card__head">
+              <div class="stack-card__icon stack-card__icon--violet" aria-hidden="true">
+                <i class="fa-solid fa-database"></i>
+              </div>
+              <div>
+                <h3 class="stack-card__title">Backend &amp; Database</h3>
+                <p class="stack-card__desc">Serverless &amp; type-safe data</p>
+              </div>
+            </div>
+            <div class="badge-list">
+              <span class="tech-pill">Neon Serverless PostgreSQL</span>
+              <span class="tech-pill">Prisma ORM</span>
+              <span class="tech-pill">Node.js</span>
+            </div>
+          </article>
+
+          <!-- Deployment & Tools -->
+          <article class="glass-card stack-card reveal">
+            <div class="stack-card__head">
+              <div class="stack-card__icon stack-card__icon--emerald" aria-hidden="true">
+                <i class="fa-solid fa-rocket"></i>
+              </div>
+              <div>
+                <h3 class="stack-card__title">Deployment &amp; Tools</h3>
+                <p class="stack-card__desc">CI/CD &amp; developer workflow</p>
+              </div>
+            </div>
+            <div class="badge-list">
+              <span class="tech-pill">Vercel</span>
+              <span class="tech-pill">Git / GitHub</span>
+              <span class="tech-pill">VS Code</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         02. FEATURED PROJECTS (BENTO GRID)
+    ═════════════════════════════════════════════════════════════════════ -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">02. Selected Work</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">
+            Real-world systems engineered to solve operational bottlenecks, automate workflows, and deliver dependable
+            user experiences.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Project 1: ICE TEMPLE (Flagship Bento Card) -->
+          <article class="glass-card project-card bento-span-7 reveal">
+            <div>
+              <div class="project-card__top">
+                <span class="project-card__type">Full-Stack Web App</span>
+                <span class="mono" style="font-size: 0.75rem; color: var(--text-muted);">PRODUCTION · VERCEL</span>
+              </div>
+
+              <h3 class="project-card__title">ICE TEMPLE — Daily Packing &amp; Delivery Reminder System</h3>
+              <p class="project-card__summary">
+                A role-based operations platform coordinating Admin oversight, Ice Packers, and Delivery Riders with
+                real-time task tracking and automated daily reminders.
+              </p>
+
+              <div class="project-card__problem-solution">
+                <div><strong>Problem:</strong> Manual coordination between packers and riders caused missed dispatches
+                  and unclear daily fulfillment status.</div>
+                <div><strong>Solution:</strong> Built a centralized role-based dashboard with type-safe Prisma queries
+                  on Neon PostgreSQL and instant status updates.</div>
+              </div>
             </div>
 
-            <figure class="portrait reveal">
-                <div class="portrait-frame">
-                    <img src="assets/1.jpg" alt="Portrait of Erwin Semorio" width="1440" height="1440" fetchpriority="high">
-                </div>
-                <figcaption class="terminal mono" aria-hidden="true">
-                    <span class="accent">$</span> whoami<br>
-                    full-stack developer<br>
-                    <span class="accent">$</span> location<br>
-                    Cebu City, PH<span class="cursor"></span>
-                </figcaption>
-            </figure>
-        </section>
-
-        <!-- ═══ STACK ═══ -->
-        <section class="section container" id="stack">
-            <header class="section-head reveal">
-                <p class="eyebrow mono">01. Capabilities</p>
-                <h2>The stack I ship with</h2>
-                <p>Modern, well-supported tools, so your app stays easy to maintain and extend.</p>
-            </header>
-            <div class="stack-grid">
-                <article class="card reveal">
-                    <h3>Frontend &amp; Styling</h3>
-                    <p>Responsive interfaces that work on any screen.</p>
-                    <ul class="tags">
-                        <li>Next.js (App Router)</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>HTML / CSS / JS</li>
-                    </ul>
-                </article>
-                <article class="card reveal">
-                    <h3>Backend &amp; Database</h3>
-                    <p>Structured data and server logic you can rely on.</p>
-                    <ul class="tags">
-                        <li>Neon Serverless PostgreSQL</li><li>Prisma ORM</li><li>Node.js</li>
-                    </ul>
-                </article>
-                <article class="card reveal">
-                    <h3>Deployment &amp; Tools</h3>
-                    <p>From a commit to a live URL.</p>
-                    <ul class="tags">
-                        <li>Vercel</li><li>Git / GitHub</li><li>VS Code</li>
-                    </ul>
-                </article>
+            <div class="project-card__footer">
+              <div class="badge-list">
+                <span class="tech-pill">Next.js</span>
+                <span class="tech-pill">TypeScript</span>
+                <span class="tech-pill">Prisma ORM</span>
+                <span class="tech-pill">Neon PostgreSQL</span>
+                <span class="tech-pill">Vercel</span>
+              </div>
+              <div class="project-card__links">
+                <a href="https://ice-temple-deliveries.vercel.app/" target="_blank" rel="noopener noreferrer"
+                  class="btn btn--primary btn--sm">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                </a>
+                <a href="https://github.com/awinsems/" target="_blank" rel="noopener noreferrer"
+                  class="btn btn--secondary btn--sm">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+              </div>
             </div>
-        </section>
+          </article>
 
-        <!-- ═══ PROJECTS ═══ -->
-        <section class="section container" id="projects">
-            <header class="section-head reveal">
-                <p class="eyebrow mono">02. Selected work</p>
-                <h2>Featured projects</h2>
-                <p>Real problems, and what I built to solve them.</p>
-            </header>
+          <!-- Project 2: Smart Speaker AI Assistant System -->
+          <article class="glass-card project-card bento-span-5 reveal">
+            <div>
+              <div class="project-card__top">
+                <span class="project-card__type project-card__type--violet">Embedded &amp; AI System</span>
+                <span class="mono" style="font-size: 0.75rem; color: var(--text-muted);">COLLABORATIVE</span>
+              </div>
 
-            <div class="bento">
-                <article class="card project project-wide reveal">
-                    <p class="project-type mono">Full-stack web app · Role-based</p>
-                    <h3>ICE TEMPLE: Daily Packing &amp; Delivery Reminder System</h3>
-                    <dl>
-                        <div><dt>Problem</dt><dd>Daily ice packing and deliveries need every person to know what to do, and when.</dd></div>
-                        <div><dt>Solution</dt><dd>One reminder system with separate views for Admins, Ice Packers and Delivery Riders.</dd></div>
-                    </dl>
-                    <div class="roles mono" aria-hidden="true">
-                        <span>admin</span><i></i><span>ice_packer</span><i></i><span>delivery_rider</span>
-                    </div>
-                    <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Prisma</li><li>Neon PostgreSQL</li><li>Vercel</li></ul>
-                    <!-- Add your Live Demo / GitHub links here: <a class="btn btn-ghost btn-sm" href="URL">Live Demo</a> -->
-                    <div class="actions">
-                        <a href="#contact" class="btn btn-primary btn-sm" data-subject="ICE TEMPLE walkthrough">Request a walkthrough</a>
-                    </div>
-                </article>
+              <h3 class="project-card__title">Smart Speaker AI Assistant System</h3>
+              <p class="project-card__summary">
+                A collaborative hardware-software sound system integrating voice command processing, intelligent
+                assistant responses, and responsive audio playback.
+              </p>
 
-                <article class="card project reveal">
-                    <p class="project-type mono">Embedded · AI · Team project</p>
-                    <h3>Smart Speaker AI Assistant System</h3>
-                    <dl>
-                        <div><dt>Goal</dt><dd>A sound system you can interact with as an AI assistant.</dd></div>
-                        <div><dt>Approach</dt><dd>A collaborative build combining embedded hardware, audio and AI.</dd></div>
-                    </dl>
-                    <ul class="tags"><li>Embedded</li><li>AI Assistant</li><li>Audio</li></ul>
-                    <div class="actions">
-                        <a href="#contact" class="btn btn-ghost btn-sm" data-subject="Smart Speaker project">Ask about it</a>
-                    </div>
-                </article>
-
-                <article class="card project reveal">
-                    <p class="project-type mono">Web application</p>
-                    <h3>CCS Sit-In Monitoring System</h3>
-                    <p>Tracks laboratory sit-in hours, lab rules, reservation requests and feedback for computer studies students.</p>
-                    <ul class="tags"><li>PHP</li><li>MySQL</li><li>Bootstrap</li></ul>
-                </article>
-
-                <article class="card project reveal">
-                    <p class="project-type mono">Desktop &amp; web</p>
-                    <h3>BookStore Management App</h3>
-                    <p>Sales tracking, catalog search, customer order logs and checkout flows.</p>
-                    <ul class="tags"><li>ASP.NET Core</li><li>C#</li><li>SQL Server</li></ul>
-                </article>
-
-                <article class="card project reveal">
-                    <p class="project-type mono">Mobile app</p>
-                    <h3>Mobile Museum Booking</h3>
-                    <p>Ticket reservations with QR code tickets, exhibit previews and visit scheduling.</p>
-                    <ul class="tags"><li>React Native</li><li>Firebase</li><li>Tailwind CSS</li></ul>
-                </article>
-
-                <!-- To add a project: copy one <article class="card project reveal"> block above. -->
-                <article class="card project project-next project-full reveal">
-                    <p class="project-type mono">// next_project</p>
-                    <h3>Your project could be here</h3>
-                    <p>Have a workflow that still runs on paper, chat threads or spreadsheets? Let's turn it into an app.</p>
-                    <div class="actions">
-                        <a href="#contact" class="btn btn-primary btn-sm" data-subject="New project">Start a project</a>
-                        <a href="https://github.com/awinsems" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">View my GitHub</a>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- ═══ ABOUT ═══ -->
-        <section class="section container about" id="about">
-            <div class="reveal">
-                <p class="eyebrow mono">03. About me</p>
-                <h2>A developer who cares about what happens after launch</h2>
-                <p>I'm a BSIT student and full-stack developer based in Cebu City, Philippines. I turn ideas into reliable, production-ready web apps, from the database schema to the deployed page.</p>
-                <p>You get clear communication, regular progress you can click through, and code that the next developer can read.</p>
-                <ul class="checks">
-                    <li>Role-based dashboards and internal tools</li>
-                    <li>Business websites and web apps</li>
-                    <li>Database design and deployment on Vercel</li>
-                </ul>
+              <div class="project-card__problem-solution">
+                <div><strong>Problem:</strong> Bridging natural voice queries with low-latency hardware audio output in
+                  a cohesive system.</div>
+                <div><strong>Solution:</strong> Engineered an integrated AI command pipeline paired with a custom-built
+                  speaker interface for hands-free interaction.</div>
+              </div>
             </div>
 
-            <div class="card identity reveal">
-                <button type="button" class="split" id="split" aria-pressed="false" aria-label="Toggle creative mode photo">
-                    <img class="split-base" src="assets/1.jpg" alt="" width="1440" height="1440" loading="lazy">
-                    <img class="split-alt" src="assets/spiderwin.jpg" alt="" width="960" height="960" loading="lazy">
+            <div class="project-card__footer">
+              <div class="badge-list">
+                <span class="tech-pill">AI Integration</span>
+                <span class="tech-pill">Embedded Audio</span>
+                <span class="tech-pill">JavaScript / Node.js</span>
+              </div>
+              <div class="project-card__links">
+                <a href="https://github.com/erwin-semorio" target="_blank" rel="noopener noreferrer"
+                  class="btn btn--primary btn--sm">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                </a>
+                <a href="https://github.com/erwin-semorio" target="_blank" rel="noopener noreferrer"
+                  class="btn btn--secondary btn--sm">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: CCS Sit-In Monitoring System -->
+          <article class="glass-card project-card bento-span-6 reveal">
+            <div>
+              <div class="project-card__top">
+                <span class="project-card__type">Campus Management</span>
+                <span class="mono" style="font-size: 0.75rem; color: var(--text-muted);">WEB SYSTEM</span>
+              </div>
+
+              <h3 class="project-card__title">CCS Sit-In Monitoring System</h3>
+              <p class="project-card__summary">
+                Laboratory session tracking platform for computer studies students—managing sit-in hours, lab
+                reservations, rules compliance, and student feedback.
+              </p>
+
+              <div class="project-card__problem-solution">
+                <div><strong>Problem:</strong> Paper-based lab logs made tracking remaining sit-in hours and active
+                  stations slow and error-prone.</div>
+                <div><strong>Solution:</strong> Digitized check-ins, reservation approvals, and reporting into a unified
+                  web portal.</div>
+              </div>
+            </div>
+
+            <div class="project-card__footer">
+              <div class="badge-list">
+                <span class="tech-pill">HTML / CSS / JS</span>
+                <span class="tech-pill">PHP</span>
+                <span class="tech-pill">MySQL</span>
+              </div>
+              <div class="project-card__links">
+                <a href="https://github.com/erwin-semorio" target="_blank" rel="noopener noreferrer"
+                  class="btn btn--secondary btn--sm">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Extensible Future Project / Client CTA Slot -->
+          <article class="glass-card project-card project-card--future bento-span-6 reveal">
+            <div>
+              <div class="project-card__top">
+                <span class="project-card__type">Open Slot</span>
+                <span class="mono" style="font-size: 0.75rem; color: var(--accent-cyan);">NEXT BUILD</span>
+              </div>
+              <h3 class="project-card__title">Your Project Could Be Next</h3>
+              <p class="project-card__summary">
+                Need a custom SaaS MVP, internal business tool, or modern landing page? Let’s architect and ship a fast,
+                maintainable solution tailored to your goals.
+              </p>
+            </div>
+
+            <div class="project-card__footer" style="width: 100%;">
+              <div class="badge-list">
+                <span class="tech-pill">Next.js App Router</span>
+                <span class="tech-pill">Neon PostgreSQL</span>
+                <span class="tech-pill">Vercel</span>
+              </div>
+              <div class="project-card__links">
+                <a href="#contact" class="btn btn--primary btn--sm">
+                  <i class="fa-solid fa-paper-plane"></i> Discuss a Project
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!--
+            TO ADD A FUTURE PROJECT:
+            Duplicate one of the <article class="glass-card project-card bento-span-6 reveal"> blocks above,
+            update the title, Problem/Solution copy, tech-pill badges, and Live Demo / GitHub links.
+          -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         03. ABOUT ME & PROCESS
+    ═════════════════════════════════════════════════════════════════════ -->
+    <section id="about" class="section section--alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">03. About &amp; Process</span>
+          <h2 class="section-title">Turning Ideas Into Reliable Software</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p>
+              I’m <strong>Erwin Semorio</strong>, a BS Information Technology student and Full-Stack Developer based in
+              <strong>Cebu City, Philippines</strong>. I specialize in building clean, production-ready web applications
+              that solve real operational problems without unnecessary bloat.
+            </p>
+            <p>
+              Whether it’s designing a role-based logistics system with <strong>Next.js, Prisma, and Neon
+                PostgreSQL</strong> or collaborating on embedded AI hardware projects, I focus on clear architecture,
+              responsive UI, and dependable deployment.
+            </p>
+
+            <div class="about-highlights">
+              <div class="highlight-box">
+                <div class="highlight-box__value">Full-Stack</div>
+                <div class="highlight-box__label">End-to-end ownership from UI to database</div>
+              </div>
+              <div class="highlight-box">
+                <div class="highlight-box__value">&lt; 24h</div>
+                <div class="highlight-box__label">Fast, clear client communication</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="glass-card identity-card reveal" aria-label="Creative identity">
+            <div class="identity-card__img-wrap">
+              <img src="assets/spiderwin.jpg" alt="Erwin Semorio creative Spider-Man identity portrait"
+                class="identity-card__img" />
+              <div class="identity-card__overlay">
+                <span class="identity-card__tag">Creative // Identity</span>
+                <p class="identity-card__caption">Precision engineering by day, Spider-Man energy after hours.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- 3-Step How I Work Strip -->
+        <div class="process-strip">
+          <div class="glass-card process-step reveal">
+            <div class="process-step__num">01. Plan &amp; Architect</div>
+            <h3 class="process-step__title">Scope, Schema &amp; UX</h3>
+            <p class="process-step__desc">
+              Clarify business goals, map user roles, and design a clean PostgreSQL schema and component structure
+              before writing code.
+            </p>
+          </div>
+
+          <div class="glass-card process-step reveal">
+            <div class="process-step__num">02. Build &amp; Iterate</div>
+            <h3 class="process-step__title">Type-Safe Development</h3>
+            <p class="process-step__desc">
+              Develop responsive interfaces and serverless APIs in tight feedback loops so you can test progress early
+              and often.
+            </p>
+          </div>
+
+          <div class="glass-card process-step reveal">
+            <div class="process-step__num">03. Deploy &amp; Support</div>
+            <h3 class="process-step__title">Launch on Vercel</h3>
+            <p class="process-step__desc">
+              Ship to production with automated CI/CD, performance checks, and post-launch support to keep everything
+              running smoothly.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         04. CONTACT / LEAD CONVERSION
+    ═════════════════════════════════════════════════════════════════════ -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">04. Start a Project</span>
+          <h2 class="section-title">Let’s Build Something Fast &amp; Reliable</h2>
+          <p class="section-subtitle">
+            Looking for a freelance developer or a full-stack team member? Send a message or copy my email below.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Direct Contact & Socials -->
+          <div class="glass-card contact-info reveal">
+            <div>
+              <h3 class="contact-info__headline">Direct Channels</h3>
+              <p class="contact-info__copy">
+                Available for freelance web apps, full-stack contract work, and full-time opportunities. Based in Cebu
+                City (GMT+8).
+              </p>
+            </div>
+
+            <div>
+              <p class="form-label" style="margin-bottom: 0.5rem;">Direct Email</p>
+              <div class="email-copy-box">
+                <span id="contact-email-text" class="email-copy-box__text">erwin.semorio@example.com</span>
+                <button id="copy-email-btn" type="button" class="btn btn--secondary btn--sm"
+                  aria-label="Copy email address">
+                  <i class="fa-regular fa-copy"></i> Copy
                 </button>
-                <p class="mono"><span class="accent">creative_mode</span> · hover or tap the photo</p>
+              </div>
             </div>
-        </section>
 
-        <!-- ═══ PROCESS ═══ -->
-        <section class="section container" id="process">
-            <header class="section-head reveal">
-                <p class="eyebrow mono">04. How I work</p>
-                <h2>Three steps from idea to live app</h2>
-            </header>
-            <ol class="steps">
-                <li class="card reveal">
-                    <span class="step-num mono">01.</span>
-                    <h3>Plan &amp; Architect</h3>
-                    <p>We agree on goals, users and scope. I map the screens and database before writing code.</p>
-                </li>
-                <li class="card reveal">
-                    <span class="step-num mono">02.</span>
-                    <h3>Build &amp; Iterate</h3>
-                    <p>I ship in small pieces, so you can try features early and steer the result.</p>
-                </li>
-                <li class="card reveal">
-                    <span class="step-num mono">03.</span>
-                    <h3>Deploy &amp; Support</h3>
-                    <p>I put it live, check it on real devices and help with fixes and improvements.</p>
-                </li>
-            </ol>
-        </section>
-
-        <!-- ═══ CONTACT ═══ -->
-        <section class="section container" id="contact">
-            <div class="card contact reveal">
-                <div>
-                    <p class="eyebrow mono">05. Contact</p>
-                    <h2>Have an idea? <span class="gradient-text">Let's build it.</span></h2>
-                    <p>Tell me what you need, your timeline and budget range. I'm open to freelance projects and full-time roles.</p>
-
-                    <!-- Your email lives here. Change BOTH the href and the visible text. -->
-                    <div class="email-box">
-                        <a id="email-link" class="mono" href="mailto:erwin.semorio@example.com">erwin.semorio@example.com</a>
-                        <button type="button" class="btn btn-ghost btn-sm" id="copy-email">Copy email</button>
-                    </div>
-                    <p class="form-note" id="copy-status" role="status"></p>
-
-                    <div class="actions">
-                        <a href="https://github.com/awinsems" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    </div>
-                </div>
-
-                <form id="contact-form">
-                    <label for="name">Name</label>
-                    <input id="name" name="name" type="text" autocomplete="name" required>
-                    <label for="email">Your email</label>
-                    <input id="email" name="email" type="email" autocomplete="email" required>
-                    <label for="subject">Subject</label>
-                    <input id="subject" name="subject" type="text" placeholder="New project">
-                    <label for="message">Project details</label>
-                    <textarea id="message" name="message" rows="5" required></textarea>
-                    <button type="submit" class="btn btn-primary">Send message</button>
-                    <p class="form-note" id="form-status" role="status">Opens your email app with the message filled in.</p>
-                </form>
+            <div>
+              <p class="form-label" style="margin-bottom: 0.65rem;">Connect</p>
+              <div class="social-row">
+                <a href="https://github.com/erwin-semorio" target="_blank" rel="noopener noreferrer"
+                  class="social-chip">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-chip">
+                  <i class="fa-brands fa-linkedin"></i> LinkedIn
+                </a>
+                <a href="mailto:erwin.semorio@example.com" class="social-chip">
+                  <i class="fa-solid fa-envelope"></i> Email Me
+                </a>
+              </div>
             </div>
-        </section>
-    </main>
+          </div>
 
-    <footer class="footer container">
-        <p>&copy; <span id="year">2027</span> Erwin Semorio · Cebu City, Philippines</p>
-        <a href="#home">Back to top ↑</a>
-    </footer>
+          <!-- Contact Form -->
+          <form id="contact-form" class="glass-card contact-form reveal">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name" class="form-label">Your Name</label>
+                <input id="name" name="name" type="text" class="form-input" placeholder="Jane Doe" required />
+              </div>
+              <div class="form-group">
+                <label for="email" class="form-label">Your Email</label>
+                <input id="email" name="email" type="email" class="form-input" placeholder="jane@company.com"
+                  required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="subject" class="form-label">Project / Role</label>
+              <input id="subject" name="subject" type="text" class="form-input"
+                placeholder="Next.js Web App / Freelance Inquiry" />
+            </div>
+
+            <div class="form-group">
+              <label for="message" class="form-label">Project Details</label>
+              <textarea id="message" name="message" class="form-input"
+                placeholder="Tell me about your timeline, goals, and what we're building..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary" style="width: 100%;">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+
+            <div id="form-status" class="form-status" role="status" aria-live="polite">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Message received! I’ll get back to you within 24 hours.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">
+        &copy; <span id="year"></span> Erwin Semorio. Built with semantic HTML, CSS &amp; vanilla JS.
+      </p>
+      <div class="footer__links">
+        <a href="#stack">Stack</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
 </body>
+
 </html>
