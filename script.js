@@ -182,3 +182,73 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+// 9. Scroll effects: progress bar, suit-up portrait, staggered reveals
+document.addEventListener('DOMContentLoaded', () => {
+  // Cards that sit side by side appear one after another
+  document.querySelectorAll('.glass-card.reveal').forEach((card) => {
+    const siblings = [...card.parentElement.children].filter((el) => el.classList.contains('reveal'));
+    const delay = `${(siblings.indexOf(card) % 3) * 0.1}s`;
+    card.style.transitionDelay = delay;
+    // Remove the delay afterwards so hovering responds immediately
+    card.addEventListener('transitionend', () => { card.style.transitionDelay = ''; }, { once: true });
+  });
+
+  const hero = document.getElementById('hero');
+  const wrap = document.querySelector('.portrait-frame__img-wrap');
+  const status = document.getElementById('suit-status');
+  const bar = document.querySelector('.scroll-progress');
+  const canPin = window.matchMedia('(min-width: 960px) and (min-height: 680px)');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (n) => Math.min(1, Math.max(0, n));
+  let queued = false;
+
+  const update = () => {
+    queued = false;
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.transform = `scaleX(${max > 0 ? clamp(y / max) : 0})`;
+
+    if (!hero || !wrap || !status) return;
+    if (reduced.matches) {
+      status.textContent = 'CEBU · PH';
+      wrap.style.setProperty('--suit', '0');
+      return;
+    }
+
+    let progress;
+    if (hero.classList.contains('is-pinned')) {
+      // Finish a little before the hero is released
+      progress = clamp(y / ((hero.offsetHeight - window.innerHeight) * 0.85));
+    } else {
+      const top = wrap.getBoundingClientRect().top + y;
+      const start = Math.max(0, top - window.innerHeight * 0.55);
+      progress = clamp((y - start) / (window.innerHeight * 0.45));
+    }
+
+    wrap.style.setProperty('--suit', progress.toFixed(3));
+    hero.classList.toggle('is-assembling', progress > 0 && progress < 1);
+    hero.classList.toggle('is-suited', progress === 1);
+
+    let label = `ARMOR ${Math.round(progress * 100)}%`;
+    if (progress === 0) label = 'SCROLL TO SUIT UP ↓';
+    if (progress === 1) label = 'SUIT ONLINE ✓';
+    status.textContent = label;
+  };
+
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  };
+
+  const layout = () => {
+    if (hero) hero.classList.toggle('is-pinned', canPin.matches && !reduced.matches);
+    queue();
+  };
+
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', layout);
+  reduced.addEventListener('change', layout);
+  layout();
+});

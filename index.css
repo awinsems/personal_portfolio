@@ -1252,3 +1252,139 @@ textarea.form-input {
     scroll-behavior: auto;
   }
 }
+
+/* ── Suit-up scroll effect ─────────────────────────────────────────────── */
+.portrait-frame__img-wrap { --suit: 0; }
+.suit,
+.suit-scan { position: absolute; pointer-events: none; }
+.suit {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  /* The suit builds upward from the bottom and stops at the neck */
+  clip-path: inset(calc(100% - var(--suit) * 52%) 0 0 0);
+}
+.suit__glow { filter: drop-shadow(0 0 14px #00f0ff); }
+.suit-scan {
+  left: 0;
+  right: 0;
+  top: calc(100% - var(--suit) * 52%);
+  height: 2px;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 18px 4px rgba(0, 240, 255, 0.7);
+  opacity: 0;
+}
+.is-assembling .suit-scan { opacity: 1; }
+.is-suited .portrait-frame {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 55px rgba(0, 240, 255, 0.35), 0 0 100px rgba(112, 0, 255, 0.35);
+}
+.portrait-frame { transition: box-shadow var(--transition-slow); }
+.portrait-frame:hover .portrait-frame__img { transform: none; }
+
+/* Hold the hero in place while the suit assembles (large screens only) */
+.hero.is-pinned { display: block; height: 190vh; padding: 0; }
+.hero.is-pinned .hero__grid {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  align-content: center;
+}
+
+/* ── Scroll progress bar ───────────────────────────────────────────────── */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-violet));
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* ── Entrance and hover motion ─────────────────────────────────────────── */
+.glass-card.reveal {
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    translate var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+@keyframes riseIn {
+  from { opacity: 0; translate: 0 18px; }
+}
+.hero__grid > .reveal:first-child > * { animation: riseIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.hero__grid > .reveal:first-child > :nth-child(2) { animation-delay: 0.1s; }
+.hero__grid > .reveal:first-child > :nth-child(3) { animation-delay: 0.2s; }
+.hero__grid > .reveal:first-child > :nth-child(4) { animation-delay: 0.3s; }
+.hero__grid > .reveal:first-child > :nth-child(5) { animation-delay: 0.4s; }
+
+.btn--primary {
+  background-size: 180% 100%;
+  transition: transform var(--transition-fast), box-shadow var(--transition-base), background-position var(--transition-slow);
+}
+.btn--primary:hover { background-position: 100% 0; }
+.btn i { transition: transform var(--transition-base); }
+.btn:hover i { transform: translateX(3px) scale(1.1); }
+
+.nav-link { position: relative; }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-violet));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-base);
+}
+.nav-link:hover::after,
+.nav-link.active::after { transform: scaleX(1); }
+
+@media (hover: hover) {
+  .stack-card.is-visible:hover,
+  .process-step.is-visible:hover,
+  .project-card.is-visible:hover,
+  .identity-card.is-visible:hover {
+    translate: 0 -6px;
+    border-color: rgba(0, 240, 255, 0.4);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(112, 0, 255, 0.22);
+  }
+  .stack-card__icon,
+  .process-step__num,
+  .identity-card__img,
+  .social-chip { transition: transform var(--transition-base), text-shadow var(--transition-base), color var(--transition-base), border-color var(--transition-base); }
+  .stack-card:hover .stack-card__icon { transform: rotate(-8deg) scale(1.12); }
+  .process-step:hover .process-step__num { text-shadow: 0 0 16px var(--accent-cyan); }
+  .identity-card:hover .identity-card__img { transform: scale(1.06); }
+  .social-chip:hover { transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress,
+  .suit-scan { display: none; }
+  .hero__grid > .reveal:first-child > * { animation: none; }
+  .glass-card,
+  .glass-card.reveal,
+  .btn,
+  .btn i { transition: none; }
+}
+
+/* Stop the contact cards widening the page on narrow phones */
+.contact-info,
+.contact-form,
+.contact-info *,
+.contact-form .form-group { min-width: 0; }
+.contact-info, .contact-form { max-width: 100%; }
+
+/* Show the whole email address on narrow phones */
+.email-copy-box { flex-wrap: wrap; }
+.email-copy-box__text { overflow-wrap: anywhere; }
