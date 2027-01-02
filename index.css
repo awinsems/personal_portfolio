@@ -1263,14 +1263,14 @@ textarea.form-input {
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  /* The suit builds upward from the bottom and stops at the neck */
-  clip-path: inset(calc(100% - var(--suit) * 52%) 0 0 0);
+  /* The suit builds upward from the bottom and stops below the chin */
+  clip-path: inset(calc(100% - var(--suit) * 34%) 0 0 0);
 }
 .suit__glow { filter: drop-shadow(0 0 14px #00f0ff); }
 .suit-scan {
   left: 0;
   right: 0;
-  top: calc(100% - var(--suit) * 52%);
+  top: calc(100% - var(--suit) * 34%);
   height: 2px;
   background: var(--accent-cyan);
   box-shadow: 0 0 18px 4px rgba(0, 240, 255, 0.7);
