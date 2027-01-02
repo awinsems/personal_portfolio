@@ -22,14 +22,14 @@
   <meta property="og:description"
     content="Building fast, scalable serverless web apps with Next.js, TypeScript, Prisma, and Neon PostgreSQL. Available for freelance &amp; full-stack projects." />
   <meta property="og:url" content="https://personalportfolio-five-olive.vercel.app/" />
-  <meta property="og:image" content="https://personalportfolio-five-olive.vercel.app/assets/1.jpg" />
+  <meta property="og:image" content="https://personalportfolio-five-olive.vercel.app/assets/profile.jpg" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Erwin Semorio | Full-Stack Developer" />
   <meta name="twitter:description"
     content="Building fast, scalable serverless web apps with Next.js, TypeScript, Prisma, and Neon PostgreSQL." />
-  <meta name="twitter:image" content="https://personalportfolio-five-olive.vercel.app/assets/1.jpg" />
+  <meta name="twitter:image" content="https://personalportfolio-five-olive.vercel.app/assets/profile.jpg" />
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -38,7 +38,7 @@
       "@type": "Person",
       "name": "Erwin Semorio",
       "url": "https://personalportfolio-five-olive.vercel.app/",
-      "image": "https://personalportfolio-five-olive.vercel.app/assets/1.jpg",
+      "image": "https://personalportfolio-five-olive.vercel.app/assets/profile.jpg",
       "jobTitle": "Full-Stack Developer",
       "description": "BSIT student and Full-Stack Developer based in Cebu City, Philippines, building fast, scalable serverless web applications.",
       "address": {
@@ -191,42 +191,18 @@
         <div class="hero__visual reveal">
           <div class="portrait-frame">
             <div class="portrait-frame__img-wrap">
-              <img src="assets/1.jpg" alt="Erwin Semorio — Full-Stack Developer" class="portrait-frame__img" />
-              <!-- Original "dev armor" that assembles on scroll. To use your own edited photo instead,
-                   replace this whole <svg> with: <img class="suit" src="assets/your-photo.jpg" alt="" /> -->
-              <svg class="suit" viewBox="0 0 1440 1440" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+              <img src="assets/profile.jpg" alt="Erwin Semorio — Full-Stack Developer" class="portrait-frame__img" />
+              <!-- Right half that appears on scroll or hover. x/y/width/height line its face up with the photo. -->
+              <svg class="suit" viewBox="0 0 1156 1361" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
                 <defs>
-                  <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#2b2d42" />
-                    <stop offset="0.5" stop-color="#12131f" />
-                    <stop offset="1" stop-color="#241047" />
+                  <linearGradient id="suit-fade" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#03050f" />
+                    <stop offset="1" stop-color="#03050f" stop-opacity="0" />
                   </linearGradient>
                 </defs>
-                <g fill="url(#plate)" stroke="#00f0ff" stroke-width="5" stroke-linejoin="round">
-                  <!-- under-suit -->
-                  <path d="M690 718 L750 742 L835 718 L850 752 L945 785 Q985 820 988 885 L1006 1015 L1046 1145 L1078 1305 L1074 1385 L1050 1440 L985 1440 L992 1300 L950 1130 L912 1000 L903 1150 L920 1260 L925 1440 L560 1440 L575 1290 L548 1300 L568 1380 L540 1435 L490 1420 L475 1300 L498 1130 L525 990 L542 850 Q550 795 620 775 L682 750 Z" />
-                  <!-- shoulders -->
-                  <path d="M682 752 L612 778 Q545 805 535 895 L622 915 L665 815 Z" />
-                  <path d="M838 752 L915 778 Q985 805 995 895 L905 915 L862 815 Z" />
-                  <!-- chest -->
-                  <path d="M668 800 L750 828 L750 985 L640 955 L615 870 Z" />
-                  <path d="M852 800 L762 828 L762 985 L885 955 L915 870 Z" />
-                  <!-- abdomen -->
-                  <path d="M645 975 L750 1008 L862 975 L880 1045 L750 1085 L630 1045 Z" />
-                  <path d="M638 1068 L750 1105 L875 1068 L885 1130 L750 1170 L628 1130 Z" />
-                  <!-- belt -->
-                  <path d="M610 1180 L750 1205 L898 1180 L905 1245 L750 1275 L600 1245 Z" />
-                  <!-- forearms -->
-                  <path d="M518 1085 L592 1095 L552 1285 L486 1280 Z" />
-                  <path d="M958 1095 L1032 1085 L1068 1280 L1000 1288 Z" />
-                  <!-- legs -->
-                  <path d="M598 1270 L735 1300 L715 1440 L578 1440 Z" />
-                  <path d="M905 1270 L768 1300 L792 1440 L918 1440 Z" />
-                </g>
-                <g class="suit__glow" fill="none" stroke="#00f0ff" stroke-width="9" stroke-linecap="round">
-                  <path d="M712 872 L746 900 L712 928 M764 932 L806 932" />
-                  <path d="M545 1000 L598 1012 M958 1012 L1008 1000 M700 1232 L800 1232" stroke="#9d5cff" />
-                </g>
+                <rect width="1156" height="1361" fill="#03050f" />
+                <image href="assets/ironman.jpg" x="-180" y="119" width="1536" height="1152" />
+                <rect x="0" y="118" width="1156" height="130" fill="url(#suit-fade)" />
               </svg>
               <span class="suit-scan" aria-hidden="true"></span>
             </div>
