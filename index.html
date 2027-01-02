@@ -192,34 +192,17 @@
           <div class="portrait-frame">
             <div class="portrait-frame__img-wrap">
               <img src="assets/profile.jpg" alt="Erwin Semorio — Full-Stack Developer" class="portrait-frame__img" />
-              <!-- Original "dev armor" that assembles on scroll. To use your own edited photo instead,
-                   replace this whole <svg> with: <img class="suit" src="assets/your-photo.jpg" alt="" /> -->
+              <!-- Right half that appears on scroll or hover. x/y/width/height line its face up with the photo. -->
               <svg class="suit" viewBox="0 0 1156 1361" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
                 <defs>
-                  <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#2b2d42" />
-                    <stop offset="0.5" stop-color="#12131f" />
-                    <stop offset="1" stop-color="#241047" />
+                  <linearGradient id="suit-fade" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#03050f" />
+                    <stop offset="1" stop-color="#03050f" stop-opacity="0" />
                   </linearGradient>
                 </defs>
-                <g fill="url(#plate)" stroke="#00f0ff" stroke-width="4" stroke-linejoin="round">
-                  <!-- under-suit: follows the collar and shoulders of the photo -->
-                  <path d="M386 884 L478 990 L578 1040 L684 990 L778 884 L872 972 L1156 1076 L1156 1361 L0 1361 L0 1076 L290 972 Z" />
-                  <!-- shoulders -->
-                  <path d="M292 992 L22 1092 L0 1180 L0 1250 L250 1150 L360 1040 Z" />
-                  <path d="M866 992 L1134 1092 L1156 1180 L1156 1250 L906 1150 L798 1040 Z" />
-                  <!-- chest -->
-                  <path d="M392 925 L470 1015 L560 1068 L560 1250 L330 1215 L285 1100 Z" />
-                  <path d="M772 925 L692 1015 L596 1068 L596 1250 L826 1215 L872 1100 Z" />
-                  <!-- lower plates -->
-                  <path d="M340 1250 L578 1292 L816 1250 L800 1361 L356 1361 Z" />
-                  <path d="M20 1270 L300 1190 L325 1361 L0 1361 Z" />
-                  <path d="M1136 1270 L856 1190 L831 1361 L1156 1361 Z" />
-                </g>
-                <g class="suit__glow" fill="none" stroke="#00f0ff" stroke-width="9" stroke-linecap="round">
-                  <path d="M415 1120 L455 1148 L415 1176 M472 1180 L522 1180" />
-                  <path d="M70 1180 L230 1118 M1086 1180 L926 1118 M500 1320 L656 1320" stroke="#9d5cff" />
-                </g>
+                <rect width="1156" height="1361" fill="#03050f" />
+                <image href="assets/ironman.jpg" x="-180" y="119" width="1536" height="1152" />
+                <rect x="0" y="118" width="1156" height="130" fill="url(#suit-fade)" />
               </svg>
               <span class="suit-scan" aria-hidden="true"></span>
             </div>
