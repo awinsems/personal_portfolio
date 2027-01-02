@@ -1389,3 +1389,28 @@ textarea.form-input {
 /* Show the whole email address on narrow phones */
 .email-copy-box { flex-wrap: wrap; }
 .email-copy-box__text { overflow-wrap: anywhere; }
+
+/* ── Background ────────────────────────────────────────────────────────── */
+/* The fill stays on <html>; a fill on <body> would hide the layers behind it */
+body { background: transparent; }
+.bg-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(0, 240, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.07) 1px, transparent 1px);
+}
+.ambient-orb { opacity: 0.28; animation: orbFloat 16s ease-in-out infinite alternate; }
+.ambient-orb--violet { opacity: 0.3; animation-duration: 21s; animation-direction: alternate-reverse; }
+@keyframes orbFloat {
+  to { transform: translate3d(-90px, 110px, 0) scale(1.25); }
+}
+.bg-network {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb { animation: none; }
+}

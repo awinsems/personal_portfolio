@@ -252,3 +252,78 @@ document.addEventListener('DOMContentLoaded', () => {
   reduced.addEventListener('change', layout);
   layout();
 });
+
+// 10. Background particle network that reacts to the cursor
+document.addEventListener('DOMContentLoaded', () => {
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  canvas.className = 'bg-network';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.prepend(canvas);
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mouse = { x: -999, y: -999 };
+  let width = 0;
+  let height = 0;
+  let dots = [];
+  let frame = 0;
+
+  const line = (a, b, reach, color) => {
+    const distance = Math.hypot(a.x - b.x, a.y - b.y);
+    if (distance >= reach) return;
+    ctx.strokeStyle = `rgba(${color}, ${0.35 * (1 - distance / reach)})`;
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.stroke();
+  };
+
+  const draw = () => {
+    ctx.clearRect(0, 0, width, height);
+    dots.forEach((dot, i) => {
+      if (!reduced.matches) {
+        dot.x = (dot.x + dot.dx + width) % width;
+        dot.y = (dot.y + dot.dy + height) % height;
+      }
+      ctx.fillStyle = 'rgba(0, 240, 255, 0.55)';
+      ctx.beginPath();
+      ctx.arc(dot.x, dot.y, 1.4, 0, Math.PI * 2);
+      ctx.fill();
+      for (let j = i + 1; j < dots.length; j++) line(dot, dots[j], 120, '110, 130, 255');
+      line(dot, mouse, 180, '0, 240, 255');
+    });
+    frame = reduced.matches ? 0 : requestAnimationFrame(draw);
+  };
+
+  const resize = () => {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const widthChanged = width !== window.innerWidth;
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    // Fewer dots on small screens to save battery. Phone toolbars only change the height.
+    if (widthChanged) {
+      dots = Array.from({ length: Math.min(80, Math.round((width * height) / 16000)) }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        dx: (Math.random() - 0.5) * 0.35,
+        dy: (Math.random() - 0.5) * 0.35,
+      }));
+    }
+    cancelAnimationFrame(frame);
+    draw();
+  };
+
+  window.addEventListener('resize', resize);
+  window.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+  reduced.addEventListener('change', resize);
+  resize();
+});
